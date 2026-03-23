@@ -1,0 +1,17 @@
+transform: Mao7 added
+	scratchpad_copy_elision_aggressive.py : L3 -> L1 to L1 -> L1
+	remove_redundant_l1_to_l1_copies.py   : L1 -> L1 to N/A
+
+TODO: 
+	1. What exactly does the cycle in _perf.json mean
+	2. Why there is no difference if we only enable the first optimization. Did they not simulate L1 and L3 differently? 
+	3. Is the strategy too aggressive and will break correctness in some situation?
+	4. Try more hardware
+	5. Try Gemmini
+	6. Try more difficult benchmarks
+	
+	7. Does the current version only works on static vector? 
+
+Current Benchmark:
+	mao7_new: three adds (vectors of size 16)
+	mao7_new_large: three adds (vector of size 128)
