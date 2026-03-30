@@ -1,0 +1,1153 @@
+   18000       15        M 0x00001000 csrr    a0, mhartid            #; mhartid = 1, (wrb) a0  <-- 1
+   32000       29        M 0x00001004 auipc   a1, 0x0                #; (wrb) a1  <-- 4100
+   46000       43        M 0x00001008 addi    a1, a1, 32             #; a1  = 4100, (wrb) a1  <-- 4132
+   60000       57        M 0x0000100c auipc   t0, 0x0                #; (wrb) t0  <-- 4108
+   74000       71        M 0x00001010 lw      t0, 20(t0)             #; t0  = 4108, t0  <~~ Word[0x00001020]
+   87000       84        M                                           #; (lsu) t0  <-- 0x80000000
+   88000       85        M 0x00001014 jalr    t0                     #; t0  = 0x80000000, (wrb) ra  <-- 4120, goto 0x80000000
+  145000      142        M 0x80000000 li      t0, 0                  #; (wrb) t0  <-- 0
+  146000      143        M 0x80000004 li      t1, 0                  #; (wrb) t1  <-- 0
+  147000      144        M 0x80000008 li      t2, 0                  #; (wrb) t2  <-- 0
+  148000      145        M 0x8000000c li      t3, 0                  #; (wrb) t3  <-- 0
+  149000      146        M 0x80000010 li      t4, 0                  #; (wrb) t4  <-- 0
+  150000      147        M 0x80000014 li      t5, 0                  #; (wrb) t5  <-- 0
+  151000      148        M 0x80000018 li      t6, 0                  #; (wrb) t6  <-- 0
+  152000      149        M 0x8000001c li      a0, 0                  #; (wrb) a0  <-- 0
+  159000      156        M 0x80000020 li      a1, 0                  #; (wrb) a1  <-- 0
+  160000      157        M 0x80000024 li      a2, 0                  #; (wrb) a2  <-- 0
+  161000      158        M 0x80000028 li      a3, 0                  #; (wrb) a3  <-- 0
+  162000      159        M 0x8000002c li      a4, 0                  #; (wrb) a4  <-- 0
+  163000      160        M 0x80000030 li      a5, 0                  #; (wrb) a5  <-- 0
+  164000      161        M 0x80000034 li      a6, 0                  #; (wrb) a6  <-- 0
+  165000      162        M 0x80000038 li      a7, 0                  #; (wrb) a7  <-- 0
+  166000      163        M 0x8000003c li      s0, 0                  #; (wrb) s0  <-- 0
+  173000      170        M 0x80000040 li      s1, 0                  #; (wrb) s1  <-- 0
+  174000      171        M 0x80000044 li      s2, 0                  #; (wrb) s2  <-- 0
+  175000      172        M 0x80000048 li      s3, 0                  #; (wrb) s3  <-- 0
+  176000      173        M 0x8000004c li      s4, 0                  #; (wrb) s4  <-- 0
+  177000      174        M 0x80000050 li      s5, 0                  #; (wrb) s5  <-- 0
+  178000      175        M 0x80000054 li      s6, 0                  #; (wrb) s6  <-- 0
+  179000      176        M 0x80000058 li      s7, 0                  #; (wrb) s7  <-- 0
+  180000      177        M 0x8000005c li      s8, 0                  #; (wrb) s8  <-- 0
+  187000      184        M 0x80000060 li      s9, 0                  #; (wrb) s9  <-- 0
+  188000      185        M 0x80000064 li      s10, 0                 #; (wrb) s10 <-- 0
+  189000      186        M 0x80000068 li      s11, 0                 #; (wrb) s11 <-- 0
+  190000      187        M 0x8000006c csrr    t0, misa               #; misa = 0x40801101, (wrb) t0  <-- 0x40801101
+  191000      188        M 0x80000070 andi    t0, t0, 40             #; t0  = 0x40801101, (wrb) t0  <-- 0
+  192000      189        M 0x80000074 beqz    t0, pc + 132           #; t0  = 0, taken, goto 0x800000f8
+  214000      211        M 0x800000f8 auipc   gp, 0x4                #; (wrb) gp  <-- 0x800040f8
+  215000      212        M 0x800000fc addi    gp, gp, -168           #; gp  = 0x800040f8, (wrb) gp  <-- 0x80004050
+  228000      225        M 0x80000100 csrr    a0, unknown_bc1        #; csr@bc1 = 0x10000000, (wrb) a0  <-- 0x10000000
+  229000      226        M 0x80000104 li      a1, 22                 #; (wrb) a1  <-- 22
+  230000      227        M 0x80000108 lui     a2, 0x10000            #; (wrb) a2  <-- 0x10000000
+  231000      228        M 0x8000010c sub     a0, a0, a2             #; a0  = 0x10000000, a2  = 0x10000000, (wrb) a0  <-- 0
+  232000      229        M 0x80000110 srl     t0, a0, a1             #; a0  = 0, a1  = 22, (wrb) t0  <-- 0
+  233000      230        M 0x80000114 csrr    a0, unknown_bc3        #; csr@bc3 = 0x00020001, (wrb) a0  <-- 0x00020001
+  234000      231        M 0x80000118 slli    a0, a0, 16             #; a0  = 0x00020001, (wrb) a0  <-- 0x00010000
+  235000      232        M 0x8000011c srli    a0, a0, 16             #; a0  = 0x00010000, (wrb) a0  <-- 1
+  242000      239        M 0x80000120 csrr    a1, unknown_bc3        #; csr@bc3 = 0x00020001, (wrb) a1  <-- 0x00020001
+  243000      240        M 0x80000124 srli    a1, a1, 16             #; a1  = 0x00020001, (wrb) a1  <-- 2
+  244000      241        M 0x80000128 lui     a2, 0x10000            #; (wrb) a2  <-- 0x10000000
+  245000      242        M 0x8000012c li      t1, 0                  #; (wrb) t1  <-- 0
+  246000      243        M 0x80000130 mul     t0, t1, t0             #; t1  = 0, t0  = 0
+  250000      247        M                                           #; (acc) t0  <-- 0
+  251000      248        M 0x80000134 add     a2, a2, t0             #; a2  = 0x10000000, t0  = 0, (wrb) a2  <-- 0x10000000
+  252000      249        M 0x80000138 lui     t0, 0x20               #; (wrb) t0  <-- 0x00020000
+  253000      250        M 0x8000013c add     a2, a2, t0             #; a2  = 0x10000000, t0  = 0x00020000, (wrb) a2  <-- 0x10020000
+  256000      253        M 0x80000140 auipc   t0, 0x3                #; (wrb) t0  <-- 0x80003140
+  257000      254        M 0x80000144 addi    t0, t0, 1808           #; t0  = 0x80003140, (wrb) t0  <-- 0x80003850
+  258000      255        M 0x80000148 auipc   t1, 0x3                #; (wrb) t1  <-- 0x80003148
+  259000      256        M 0x8000014c addi    t1, t1, 1800           #; t1  = 0x80003148, (wrb) t1  <-- 0x80003850
+  260000      257        M 0x80000150 sub     t0, t0, t1             #; t0  = 0x80003850, t1  = 0x80003850, (wrb) t0  <-- 0
+  261000      258        M 0x80000154 sub     a2, a2, t0             #; a2  = 0x10020000, t0  = 0, (wrb) a2  <-- 0x10020000
+  262000      259        M 0x80000158 auipc   t0, 0x3                #; (wrb) t0  <-- 0x80003158
+  263000      260        M 0x8000015c addi    t0, t0, 1800           #; t0  = 0x80003158, (wrb) t0  <-- 0x80003860
+  270000      267        M 0x80000160 auipc   t1, 0x3                #; (wrb) t1  <-- 0x80003160
+  271000      268        M 0x80000164 addi    t1, t1, 1776           #; t1  = 0x80003160, (wrb) t1  <-- 0x80003850
+  272000      269        M 0x80000168 sub     t0, t0, t1             #; t0  = 0x80003860, t1  = 0x80003850, (wrb) t0  <-- 16
+  273000      270        M 0x8000016c sub     a2, a2, t0             #; a2  = 0x10020000, t0  = 16, (wrb) a2  <-- 0x1001fff0
+  274000      271        M 0x80000170 addi    a2, a2, -8             #; a2  = 0x1001fff0, (wrb) a2  <-- 0x1001ffe8
+  275000      272        M 0x80000174 sw      zero, 0(a2)            #; a2  = 0x1001ffe8, 0 ~~> Word[0x1001ffe8]
+  276000      273        M 0x80000178 slli    t0, a0, 10             #; a0  = 1, (wrb) t0  <-- 1024
+  277000      274        M 0x8000017c sub     sp, a2, t0             #; a2  = 0x1001ffe8, t0  = 1024, (wrb) sp  <-- 0x1001fbe8
+  284000      281        M 0x80000180 sll     t1, a1, t2             #; a1  = 2, t2  = 0, (wrb) t1  <-- 2
+  285000      282        M 0x80000184 sub     a2, a2, t1             #; a2  = 0x1001ffe8, t1  = 2, (wrb) a2  <-- 0x1001ffe6
+  286000      283        M 0x80000188 slli    t0, a0, 3              #; a0  = 1, (wrb) t0  <-- 8
+  287000      284        M 0x8000018c slli    t1, a1, 3              #; a1  = 2, (wrb) t1  <-- 16
+  288000      285        M 0x80000190 sub     sp, sp, t0             #; sp  = 0x1001fbe8, t0  = 8, (wrb) sp  <-- 0x1001fbe0
+  289000      286        M 0x80000194 sub     a2, a2, t1             #; a2  = 0x1001ffe6, t1  = 16, (wrb) a2  <-- 0x1001ffd6
+  290000      287        M 0x80000198 auipc   t0, 0x3                #; (wrb) t0  <-- 0x80003198
+  291000      288        M 0x8000019c addi    t0, t0, 1712           #; t0  = 0x80003198, (wrb) t0  <-- 0x80003848
+  298000      295        M 0x800001a0 auipc   t1, 0x3                #; (wrb) t1  <-- 0x800031a0
+  299000      296        M 0x800001a4 addi    t1, t1, 1704           #; t1  = 0x800031a0, (wrb) t1  <-- 0x80003848
+  300000      297        M 0x800001a8 sub     t0, t0, t1             #; t0  = 0x80003848, t1  = 0x80003848, (wrb) t0  <-- 0
+  301000      298        M 0x800001ac sub     sp, sp, t0             #; sp  = 0x1001fbe0, t0  = 0, (wrb) sp  <-- 0x1001fbe0
+  302000      299        M 0x800001b0 auipc   t0, 0x3                #; (wrb) t0  <-- 0x800031b0
+  303000      300        M 0x800001b4 addi    t0, t0, 1696           #; t0  = 0x800031b0, (wrb) t0  <-- 0x80003850
+  304000      301        M 0x800001b8 auipc   t1, 0x3                #; (wrb) t1  <-- 0x800031b8
+  305000      302        M 0x800001bc addi    t1, t1, 1680           #; t1  = 0x800031b8, (wrb) t1  <-- 0x80003848
+  312000      309        M 0x800001c0 sub     t0, t0, t1             #; t0  = 0x80003850, t1  = 0x80003848, (wrb) t0  <-- 8
+  313000      310        M 0x800001c4 sub     sp, sp, t0             #; sp  = 0x1001fbe0, t0  = 8, (wrb) sp  <-- 0x1001fbd8
+  314000      311        M 0x800001c8 andi    sp, sp, -8             #; sp  = 0x1001fbd8, (wrb) sp  <-- 0x1001fbd8
+  315000      312        M 0x800001cc mv      tp, sp                 #; sp  = 0x1001fbd8, (wrb) tp  <-- 0x1001fbd8
+  316000      313        M 0x800001d0 andi    sp, sp, -8             #; sp  = 0x1001fbd8, (wrb) sp  <-- 0x1001fbd8
+  317000      314        M 0x800001d4 jal     pc + 0x2bb0            #; (wrb) ra  <-- 0x800001d8, goto 0x80002d84
+  326000      323        M 0x80002d84 addi    sp, sp, -32            #; sp  = 0x1001fbd8, (wrb) sp  <-- 0x1001fbb8
+  327000      324        M 0x80002d88 sw      ra, 28(sp)             #; sp  = 0x1001fbb8, 0x800001d8 ~~> Word[0x1001fbd4]
+  328000      325        M 0x80002d8c sw      s0, 24(sp)             #; sp  = 0x1001fbb8, 0 ~~> Word[0x1001fbd0]
+  329000      326        M 0x80002d90 sw      s1, 20(sp)             #; sp  = 0x1001fbb8, 0 ~~> Word[0x1001fbcc]
+  330000      327        M 0x80002d94 sw      s2, 16(sp)             #; sp  = 0x1001fbb8, 0 ~~> Word[0x1001fbc8]
+  331000      328        M 0x80002d98 csrr    a3, unknown_bc3        #; csr@bc3 = 0x00020001, (wrb) a3  <-- 0x00020001
+  332000      329        M 0x80002d9c slli    s0, a3, 16             #; a3  = 0x00020001, (wrb) s0  <-- 0x00010000
+  340000      337        M 0x80002da0 srli    a0, a3, 16             #; a3  = 0x00020001, (wrb) a0  <-- 2
+  341000      338        M 0x80002da4 srli    s0, s0, 16             #; s0  = 0x00010000, (wrb) s0  <-- 1
+  342000      339        M 0x80002da8 addi    s1, a0, -1             #; a0  = 2, (wrb) s1  <-- 1
+  343000      340        M 0x80002dac bltu    s0, s1, pc + 284       #; s0  = 1, s1  = 1, not taken
+  344000      341        M 0x80002db0 mv      a1, tp                 #; tp  = 0x1001fbd8, (wrb) a1  <-- 0x1001fbd8
+  345000      342        M 0x80002db4 auipc   a2, 0x1                #; (wrb) a2  <-- 0x80003db4
+  346000      343        M 0x80002db8 sw      a1, 12(sp)             #; sp  = 0x1001fbb8, 0x1001fbd8 ~~> Word[0x1001fbc4]
+  347000      344        M 0x80002dbc addi    a4, a2, -1388          #; a2  = 0x80003db4, (wrb) a4  <-- 0x80003848
+  354000      351        M 0x80002dc0 lw      a1, 12(sp)             #; sp  = 0x1001fbb8, a1  <~~ Word[0x1001fbc4]
+  355000      352        M 0x80002dc4 auipc   a2, 0x1                #; (wrb) a2  <-- 0x80003dc4
+  356000      353        M 0x80002dc8 addi    a2, a2, -1404          #; a2  = 0x80003dc4, (wrb) a2  <-- 0x80003848
+  357000      354        M 0x80002dcc sub     a5, a2, a4             #; a2  = 0x80003848, a4  = 0x80003848, (wrb) a5  <-- 0
+  358000      355        M 0x80002dd0 bnez    a5, pc + 32            #; a5  = 0, not taken, (lsu) a1  <-- 0x1001fbd8
+  359000      356        M 0x80002dd4 srli    a3, a3, 17             #; a3  = 0x00020001, (wrb) a3  <-- 1
+  360000      357        M 0x80002dd8 beqz    a3, pc + 132           #; a3  = 1, not taken
+  361000      358        M 0x80002ddc mv      a3, s1                 #; s1  = 1, (wrb) a3  <-- 1
+  368000      365        M 0x80002de0 lw      zero, 12(sp)           #; sp  = 0x1001fbb8, zero <~~ Word[0x1001fbc4]
+  369000      366        M 0x80002de4 addi    a3, a3, -1             #; a3  = 1, (wrb) a3  <-- 0
+  370000      367        M 0x80002de8 bnez    a3, pc - 8             #; a3  = 0, not taken
+  371000      368        M 0x80002dec j       pc + 0x74              #; goto 0x80002e60
+  385000      382        M 0x80002e60 auipc   a3, 0x1                #; (wrb) a3  <-- 0x80003e60
+  386000      383        M 0x80002e64 auipc   a5, 0x1                #; (wrb) a5  <-- 0x80003e64
+  387000      384        M 0x80002e68 addi    a4, a3, -1560          #; a3  = 0x80003e60, (wrb) a4  <-- 0x80003848
+  388000      385        M 0x80002e6c addi    a5, a5, -1556          #; a5  = 0x80003e64, (wrb) a5  <-- 0x80003850
+  389000      386        M 0x80002e70 sub     a3, a5, a4             #; a5  = 0x80003850, a4  = 0x80003848, (wrb) a3  <-- 8
+  390000      387        M 0x80002e74 beqz    a3, pc + 84            #; a3  = 8, not taken
+  391000      388        M 0x80002e78 li      a3, 0                  #; (wrb) a3  <-- 0
+  392000      389        M 0x80002e7c auipc   a6, 0x1                #; (wrb) a6  <-- 0x80003e7c
+  399000      396        M 0x80002e80 add     a5, a5, a2             #; a5  = 0x80003850, a2  = 0x80003848, (wrb) a5  <-- 28824
+  400000      397        M 0x80002e84 addi    a6, a6, -1588          #; a6  = 0x80003e7c, (wrb) a6  <-- 0x80003848
+  401000      398        M 0x80002e88 sub     a2, a2, a6             #; a2  = 0x80003848, a6  = 0x80003848, (wrb) a2  <-- 0
+  402000      399        M 0x80002e8c add     a4, a6, a4             #; a6  = 0x80003848, a4  = 0x80003848, (wrb) a4  <-- 28816
+  403000      400        M 0x80002e90 add     a2, a1, a2             #; a1  = 0x1001fbd8, a2  = 0, (wrb) a2  <-- 0x1001fbd8
+  404000      401        M 0x80002e94 sub     a4, a5, a4             #; a5  = 28824, a4  = 28816, (wrb) a4  <-- 8
+  405000      402        M 0x80002e98 slli    a5, a3, 3              #; a3  = 0, (wrb) a5  <-- 0
+  406000      403        M 0x80002e9c slli    a6, a3, 10             #; a3  = 0, (wrb) a6  <-- 0
+  413000      410        M 0x80002ea0 add     a5, a6, a5             #; a6  = 0, a5  = 0, (wrb) a5  <-- 0
+  414000      411        M 0x80002ea4 add     a5, a5, a4             #; a5  = 0, a4  = 8, (wrb) a5  <-- 8
+  415000      412        M 0x80002ea8 add     a5, a1, a5             #; a1  = 0x1001fbd8, a5  = 8, (wrb) a5  <-- 0x1001fbe0
+  416000      413        M 0x80002eac mv      a6, a2                 #; a2  = 0x1001fbd8, (wrb) a6  <-- 0x1001fbd8
+  417000      414        M 0x80002eb0 sb      zero, 0(a6)            #; a6  = 0x1001fbd8, 0 ~~> Byte[0x1001fbd8]
+  418000      415        M 0x80002eb4 addi    a6, a6, 1              #; a6  = 0x1001fbd8, (wrb) a6  <-- 0x1001fbd9
+  419000      416        M 0x80002eb8 bne     a6, a5, pc - 8         #; a6  = 0x1001fbd9, a5  = 0x1001fbe0, taken, goto 0x80002eb0
+  420000      417        M 0x80002eb0 sb      zero, 0(a6)            #; a6  = 0x1001fbd9, 0 ~~> Byte[0x1001fbd9]
+  421000      418        M 0x80002eb4 addi    a6, a6, 1              #; a6  = 0x1001fbd9, (wrb) a6  <-- 0x1001fbda
+  422000      419        M 0x80002eb8 bne     a6, a5, pc - 8         #; a6  = 0x1001fbda, a5  = 0x1001fbe0, taken, goto 0x80002eb0
+  423000      420        M 0x80002eb0 sb      zero, 0(a6)            #; a6  = 0x1001fbda, 0 ~~> Byte[0x1001fbda]
+  424000      421        M 0x80002eb4 addi    a6, a6, 1              #; a6  = 0x1001fbda, (wrb) a6  <-- 0x1001fbdb
+  425000      422        M 0x80002eb8 bne     a6, a5, pc - 8         #; a6  = 0x1001fbdb, a5  = 0x1001fbe0, taken, goto 0x80002eb0
+  426000      423        M 0x80002eb0 sb      zero, 0(a6)            #; a6  = 0x1001fbdb, 0 ~~> Byte[0x1001fbdb]
+  427000      424        M 0x80002eb4 addi    a6, a6, 1              #; a6  = 0x1001fbdb, (wrb) a6  <-- 0x1001fbdc
+  428000      425        M 0x80002eb8 bne     a6, a5, pc - 8         #; a6  = 0x1001fbdc, a5  = 0x1001fbe0, taken, goto 0x80002eb0
+  429000      426        M 0x80002eb0 sb      zero, 0(a6)            #; a6  = 0x1001fbdc, 0 ~~> Byte[0x1001fbdc]
+  430000      427        M 0x80002eb4 addi    a6, a6, 1              #; a6  = 0x1001fbdc, (wrb) a6  <-- 0x1001fbdd
+  431000      428        M 0x80002eb8 bne     a6, a5, pc - 8         #; a6  = 0x1001fbdd, a5  = 0x1001fbe0, taken, goto 0x80002eb0
+  432000      429        M 0x80002eb0 sb      zero, 0(a6)            #; a6  = 0x1001fbdd, 0 ~~> Byte[0x1001fbdd]
+  433000      430        M 0x80002eb4 addi    a6, a6, 1              #; a6  = 0x1001fbdd, (wrb) a6  <-- 0x1001fbde
+  434000      431        M 0x80002eb8 bne     a6, a5, pc - 8         #; a6  = 0x1001fbde, a5  = 0x1001fbe0, taken, goto 0x80002eb0
+  435000      432        M 0x80002eb0 sb      zero, 0(a6)            #; a6  = 0x1001fbde, 0 ~~> Byte[0x1001fbde]
+  436000      433        M 0x80002eb4 addi    a6, a6, 1              #; a6  = 0x1001fbde, (wrb) a6  <-- 0x1001fbdf
+  437000      434        M 0x80002eb8 bne     a6, a5, pc - 8         #; a6  = 0x1001fbdf, a5  = 0x1001fbe0, taken, goto 0x80002eb0
+  438000      435        M 0x80002eb0 sb      zero, 0(a6)            #; a6  = 0x1001fbdf, 0 ~~> Byte[0x1001fbdf]
+  439000      436        M 0x80002eb4 addi    a6, a6, 1              #; a6  = 0x1001fbdf, (wrb) a6  <-- 0x1001fbe0
+  440000      437        M 0x80002eb8 bne     a6, a5, pc - 8         #; a6  = 0x1001fbe0, a5  = 0x1001fbe0, not taken
+  441000      438        M 0x80002ebc addi    a3, a3, 1              #; a3  = 0, (wrb) a3  <-- 1
+  444000      441        M 0x80002ec0 addi    a2, a2, 1032           #; a2  = 0x1001fbd8, (wrb) a2  <-- 0x1001ffe0
+  445000      442        M 0x80002ec4 bne     a3, a0, pc - 44        #; a3  = 1, a0  = 2, taken, goto 0x80002e98
+  446000      443        M 0x80002e98 slli    a5, a3, 3              #; a3  = 1, (wrb) a5  <-- 8
+  447000      444        M 0x80002e9c slli    a6, a3, 10             #; a3  = 1, (wrb) a6  <-- 1024
+  448000      445        M 0x80002ea0 add     a5, a6, a5             #; a6  = 1024, a5  = 8, (wrb) a5  <-- 1032
+  449000      446        M 0x80002ea4 add     a5, a5, a4             #; a5  = 1032, a4  = 8, (wrb) a5  <-- 1040
+  450000      447        M 0x80002ea8 add     a5, a1, a5             #; a1  = 0x1001fbd8, a5  = 1040, (wrb) a5  <-- 0x1001ffe8
+  451000      448        M 0x80002eac mv      a6, a2                 #; a2  = 0x1001ffe0, (wrb) a6  <-- 0x1001ffe0
+  452000      449        M 0x80002eb0 sb      zero, 0(a6)            #; a6  = 0x1001ffe0, 0 ~~> Byte[0x1001ffe0]
+  453000      450        M 0x80002eb4 addi    a6, a6, 1              #; a6  = 0x1001ffe0, (wrb) a6  <-- 0x1001ffe1
+  454000      451        M 0x80002eb8 bne     a6, a5, pc - 8         #; a6  = 0x1001ffe1, a5  = 0x1001ffe8, taken, goto 0x80002eb0
+  455000      452        M 0x80002eb0 sb      zero, 0(a6)            #; a6  = 0x1001ffe1, 0 ~~> Byte[0x1001ffe1]
+  456000      453        M 0x80002eb4 addi    a6, a6, 1              #; a6  = 0x1001ffe1, (wrb) a6  <-- 0x1001ffe2
+  457000      454        M 0x80002eb8 bne     a6, a5, pc - 8         #; a6  = 0x1001ffe2, a5  = 0x1001ffe8, taken, goto 0x80002eb0
+  458000      455        M 0x80002eb0 sb      zero, 0(a6)            #; a6  = 0x1001ffe2, 0 ~~> Byte[0x1001ffe2]
+  459000      456        M 0x80002eb4 addi    a6, a6, 1              #; a6  = 0x1001ffe2, (wrb) a6  <-- 0x1001ffe3
+  460000      457        M 0x80002eb8 bne     a6, a5, pc - 8         #; a6  = 0x1001ffe3, a5  = 0x1001ffe8, taken, goto 0x80002eb0
+  461000      458        M 0x80002eb0 sb      zero, 0(a6)            #; a6  = 0x1001ffe3, 0 ~~> Byte[0x1001ffe3]
+  462000      459        M 0x80002eb4 addi    a6, a6, 1              #; a6  = 0x1001ffe3, (wrb) a6  <-- 0x1001ffe4
+  463000      460        M 0x80002eb8 bne     a6, a5, pc - 8         #; a6  = 0x1001ffe4, a5  = 0x1001ffe8, taken, goto 0x80002eb0
+  464000      461        M 0x80002eb0 sb      zero, 0(a6)            #; a6  = 0x1001ffe4, 0 ~~> Byte[0x1001ffe4]
+  465000      462        M 0x80002eb4 addi    a6, a6, 1              #; a6  = 0x1001ffe4, (wrb) a6  <-- 0x1001ffe5
+  466000      463        M 0x80002eb8 bne     a6, a5, pc - 8         #; a6  = 0x1001ffe5, a5  = 0x1001ffe8, taken, goto 0x80002eb0
+  467000      464        M 0x80002eb0 sb      zero, 0(a6)            #; a6  = 0x1001ffe5, 0 ~~> Byte[0x1001ffe5]
+  468000      465        M 0x80002eb4 addi    a6, a6, 1              #; a6  = 0x1001ffe5, (wrb) a6  <-- 0x1001ffe6
+  469000      466        M 0x80002eb8 bne     a6, a5, pc - 8         #; a6  = 0x1001ffe6, a5  = 0x1001ffe8, taken, goto 0x80002eb0
+  470000      467        M 0x80002eb0 sb      zero, 0(a6)            #; a6  = 0x1001ffe6, 0 ~~> Byte[0x1001ffe6]
+  471000      468        M 0x80002eb4 addi    a6, a6, 1              #; a6  = 0x1001ffe6, (wrb) a6  <-- 0x1001ffe7
+  472000      469        M 0x80002eb8 bne     a6, a5, pc - 8         #; a6  = 0x1001ffe7, a5  = 0x1001ffe8, taken, goto 0x80002eb0
+  473000      470        M 0x80002eb0 sb      zero, 0(a6)            #; a6  = 0x1001ffe7, 0 ~~> Byte[0x1001ffe7]
+  474000      471        M 0x80002eb4 addi    a6, a6, 1              #; a6  = 0x1001ffe7, (wrb) a6  <-- 0x1001ffe8
+  475000      472        M 0x80002eb8 bne     a6, a5, pc - 8         #; a6  = 0x1001ffe8, a5  = 0x1001ffe8, not taken
+  476000      473        M 0x80002ebc addi    a3, a3, 1              #; a3  = 1, (wrb) a3  <-- 2
+  477000      474        M 0x80002ec0 addi    a2, a2, 1032           #; a2  = 0x1001ffe0, (wrb) a2  <-- 0x100203e8
+  478000      475        M 0x80002ec4 bne     a3, a0, pc - 44        #; a3  = 2, a0  = 2, not taken
+  479000      476        M 0x80002ec8 csrs    unknown_7c2, zero      #; csr@7c2 = 0
+  481000      478        M 0x80002ecc csrr    a0, unknown_bc1        #; csr@bc1 = 0x10000000, (wrb) a0  <-- 0x10000000
+  482000      479        M 0x80002ed0 srli    a1, a0, 22             #; a0  = 0x10000000, (wrb) a1  <-- 64
+  483000      480        M 0x80002ed4 li      a2, 64                 #; (wrb) a2  <-- 64
+  484000      481        M 0x80002ed8 auipc   a3, 0x1                #; (wrb) a3  <-- 0x80003ed8
+  485000      482        M 0x80002edc addi    s2, a3, -1652          #; a3  = 0x80003ed8, (wrb) s2  <-- 0x80003864
+  486000      483        M 0x80002ee0 bne     a1, a2, pc + 96        #; a1  = 64, a2  = 64, not taken
+  487000      484        M 0x80002ee4 bgeu    s0, s1, pc + 196       #; s0  = 1, s1  = 1, taken, goto 0x80002fa8
+  513000      510        M 0x80002fa8 auipc   a1, 0x1                #; (wrb) a1  <-- 0x80003fa8
+  514000      511        M 0x80002fac addi    a2, a1, -1848          #; a1  = 0x80003fa8, (wrb) a2  <-- 0x80003870
+  515000      512        M 0x80002fb0 addi    a1, a2, 3              #; a2  = 0x80003870, (wrb) a1  <-- 0x80003873
+  516000      513        M 0x80002fb4 andi    a1, a1, -4             #; a1  = 0x80003873, (wrb) a1  <-- 0x80003870
+  517000      514        M 0x80002fb8 bgeu    a2, a1, pc + 16        #; a2  = 0x80003870, a1  = 0x80003870, taken, goto 0x80002fc8
+  527000      524        M 0x80002fc8 auipc   a2, 0x1                #; (wrb) a2  <-- 0x80003fc8
+  528000      525        M 0x80002fcc addi    a3, a2, -1856          #; a2  = 0x80003fc8, (wrb) a3  <-- 0x80003888
+  529000      526        M 0x80002fd0 sub     a2, a3, a1             #; a3  = 0x80003888, a1  = 0x80003870, (wrb) a2  <-- 24
+  530000      527        M 0x80002fd4 add     a2, a1, a2             #; a1  = 0x80003870, a2  = 24, (wrb) a2  <-- 0x80003888
+  531000      528        M 0x80002fd8 beq     a3, a1, pc + 16        #; a3  = 0x80003888, a1  = 0x80003870, not taken
+  532000      529        M 0x80002fdc sw      zero, 0(a1)            #; a1  = 0x80003870, 0 ~~> Word[0x80003870]
+  541000      538        M 0x80002fe0 addi    a1, a1, 4              #; a1  = 0x80003870, (wrb) a1  <-- 0x80003874
+  542000      539        M 0x80002fe4 bne     a1, a2, pc - 8         #; a1  = 0x80003874, a2  = 0x80003888, taken, goto 0x80002fdc
+  543000      540        M 0x80002fdc sw      zero, 0(a1)            #; a1  = 0x80003874, 0 ~~> Word[0x80003874]
+  544000      541        M 0x80002fe0 addi    a1, a1, 4              #; a1  = 0x80003874, (wrb) a1  <-- 0x80003878
+  545000      542        M 0x80002fe4 bne     a1, a2, pc - 8         #; a1  = 0x80003878, a2  = 0x80003888, taken, goto 0x80002fdc
+  546000      543        M 0x80002fdc sw      zero, 0(a1)            #; a1  = 0x80003878, 0 ~~> Word[0x80003878]
+  547000      544        M 0x80002fe0 addi    a1, a1, 4              #; a1  = 0x80003878, (wrb) a1  <-- 0x8000387c
+  548000      545        M 0x80002fe4 bne     a1, a2, pc - 8         #; a1  = 0x8000387c, a2  = 0x80003888, taken, goto 0x80002fdc
+  549000      546        M 0x80002fdc sw      zero, 0(a1)            #; a1  = 0x8000387c, 0 ~~> Word[0x8000387c]
+  550000      547        M 0x80002fe0 addi    a1, a1, 4              #; a1  = 0x8000387c, (wrb) a1  <-- 0x80003880
+  551000      548        M 0x80002fe4 bne     a1, a2, pc - 8         #; a1  = 0x80003880, a2  = 0x80003888, taken, goto 0x80002fdc
+  552000      549        M 0x80002fdc sw      zero, 0(a1)            #; a1  = 0x80003880, 0 ~~> Word[0x80003880]
+  553000      550        M 0x80002fe0 addi    a1, a1, 4              #; a1  = 0x80003880, (wrb) a1  <-- 0x80003884
+  554000      551        M 0x80002fe4 bne     a1, a2, pc - 8         #; a1  = 0x80003884, a2  = 0x80003888, taken, goto 0x80002fdc
+  558000      555        M 0x80002fdc sw      zero, 0(a1)            #; a1  = 0x80003884, 0 ~~> Word[0x80003884]
+  559000      556        M 0x80002fe0 addi    a1, a1, 4              #; a1  = 0x80003884, (wrb) a1  <-- 0x80003888
+  560000      557        M 0x80002fe4 bne     a1, a2, pc - 8         #; a1  = 0x80003888, a2  = 0x80003888, not taken
+  561000      558        M 0x80002fe8 bgeu    a2, a3, pc + 24        #; a2  = 0x80003888, a3  = 0x80003888, taken, goto 0x80003000
+  575000      572        M 0x80003000 auipc   a1, 0x1                #; (wrb) a1  <-- 0x80004000
+  576000      573        M 0x80003004 auipc   a2, 0x1                #; (wrb) a2  <-- 0x80004004
+  577000      574        M 0x80003008 lui     a3, 0x20               #; (wrb) a3  <-- 0x00020000
+  578000      575        M 0x8000300c add     a0, a0, a3             #; a0  = 0x10000000, a3  = 0x00020000, (wrb) a0  <-- 0x10020000
+  579000      576        M 0x80003010 auipc   a3, 0x1                #; (wrb) a3  <-- 0x80004010
+  580000      577        M 0x80003014 addi    a1, a1, -1968          #; a1  = 0x80004000, (wrb) a1  <-- 0x80003850
+  581000      578        M 0x80003018 addi    a2, a2, -1956          #; a2  = 0x80004004, (wrb) a2  <-- 0x80003860
+  582000      579        M 0x8000301c sub     a2, a2, a1             #; a2  = 0x80003860, a1  = 0x80003850, (wrb) a2  <-- 16
+  589000      586        M 0x80003020 auipc   a1, 0x1                #; (wrb) a1  <-- 0x80004020
+  590000      587        M 0x80003024 addi    a3, a3, -1984          #; a3  = 0x80004010, (wrb) a3  <-- 0x80003850
+  591000      588        M 0x80003028 addi    a1, a1, -2000          #; a1  = 0x80004020, (wrb) a1  <-- 0x80003850
+  592000      589        M 0x8000302c sub     a1, a1, a3             #; a1  = 0x80003850, a3  = 0x80003850, (wrb) a1  <-- 0
+  593000      590        M 0x80003030 add     a1, a1, a2             #; a1  = 0, a2  = 16, (wrb) a1  <-- 16
+  594000      591        M 0x80003034 sub     a1, a0, a1             #; a0  = 0x10020000, a1  = 16, (wrb) a1  <-- 0x1001fff0
+  595000      592        M 0x80003038 mv      a0, tp                 #; tp  = 0x1001fbd8, (wrb) a0  <-- 0x1001fbd8
+  596000      593        M 0x8000303c sw      a1, 0(tp)              #; tp  = 0x1001fbd8, 0x1001fff0 ~~> Word[0x1001fbd8]
+  603000      600        M 0x80003040 auipc   a2, 0x1                #; (wrb) a2  <-- 0x80004040
+  604000      601        M 0x80003044 auipc   a4, 0x1                #; (wrb) a4  <-- 0x80004044
+  605000      602        M 0x80003048 addi    a3, a2, -2032          #; a2  = 0x80004040, (wrb) a3  <-- 0x80003850
+  606000      603        M 0x8000304c addi    a2, a4, -2036          #; a4  = 0x80004044, (wrb) a2  <-- 0x80003850
+  607000      604        M 0x80003050 sub     a4, a2, a3             #; a2  = 0x80003850, a3  = 0x80003850, (wrb) a4  <-- 0
+  608000      605        M 0x80003054 beqz    a4, pc + 32            #; a4  = 0, taken, goto 0x80003074
+  617000      614        M 0x80003074 auipc   a3, 0x0                #; (wrb) a3  <-- 0x80003074
+  618000      615        M 0x80003078 auipc   a4, 0x0                #; (wrb) a4  <-- 0x80003078
+  619000      616        M 0x8000307c addi    a3, a3, 2012           #; a3  = 0x80003074, (wrb) a3  <-- 0x80003850
+  631000      628        M 0x80003080 addi    a4, a4, 2024           #; a4  = 0x80003078, (wrb) a4  <-- 0x80003860
+  632000      629        M 0x80003084 sub     a5, a4, a3             #; a4  = 0x80003860, a3  = 0x80003850, (wrb) a5  <-- 16
+  633000      630        M 0x80003088 beqz    a5, pc + 48            #; a5  = 16, not taken
+  634000      631        M 0x8000308c auipc   a5, 0x0                #; (wrb) a5  <-- 0x8000308c
+  635000      632        M 0x80003090 add     a4, a4, a2             #; a4  = 0x80003860, a2  = 0x80003850, (wrb) a4  <-- 28848
+  636000      633        M 0x80003094 addi    a5, a5, 1988           #; a5  = 0x8000308c, (wrb) a5  <-- 0x80003850
+  637000      634        M 0x80003098 sub     a2, a2, a5             #; a2  = 0x80003850, a5  = 0x80003850, (wrb) a2  <-- 0
+  638000      635        M 0x8000309c add     a3, a3, a5             #; a3  = 0x80003850, a5  = 0x80003850, (wrb) a3  <-- 28832
+  645000      642        M 0x800030a0 add     a2, a1, a2             #; a1  = 0x1001fff0, a2  = 0, (wrb) a2  <-- 0x1001fff0
+  646000      643        M 0x800030a4 sub     a4, a4, a3             #; a4  = 28848, a3  = 28832, (wrb) a4  <-- 16
+  647000      644        M 0x800030a8 add     a1, a1, a4             #; a1  = 0x1001fff0, a4  = 16, (wrb) a1  <-- 0x10020000
+  648000      645        M 0x800030ac sb      zero, 0(a2)            #; a2  = 0x1001fff0, 0 ~~> Byte[0x1001fff0]
+  649000      646        M 0x800030b0 addi    a2, a2, 1              #; a2  = 0x1001fff0, (wrb) a2  <-- 0x1001fff1
+  650000      647        M 0x800030b4 bne     a2, a1, pc - 8         #; a2  = 0x1001fff1, a1  = 0x10020000, taken, goto 0x800030ac
+  651000      648        M 0x800030ac sb      zero, 0(a2)            #; a2  = 0x1001fff1, 0 ~~> Byte[0x1001fff1]
+  652000      649        M 0x800030b0 addi    a2, a2, 1              #; a2  = 0x1001fff1, (wrb) a2  <-- 0x1001fff2
+  653000      650        M 0x800030b4 bne     a2, a1, pc - 8         #; a2  = 0x1001fff2, a1  = 0x10020000, taken, goto 0x800030ac
+  654000      651        M 0x800030ac sb      zero, 0(a2)            #; a2  = 0x1001fff2, 0 ~~> Byte[0x1001fff2]
+  655000      652        M 0x800030b0 addi    a2, a2, 1              #; a2  = 0x1001fff2, (wrb) a2  <-- 0x1001fff3
+  656000      653        M 0x800030b4 bne     a2, a1, pc - 8         #; a2  = 0x1001fff3, a1  = 0x10020000, taken, goto 0x800030ac
+  657000      654        M 0x800030ac sb      zero, 0(a2)            #; a2  = 0x1001fff3, 0 ~~> Byte[0x1001fff3]
+  658000      655        M 0x800030b0 addi    a2, a2, 1              #; a2  = 0x1001fff3, (wrb) a2  <-- 0x1001fff4
+  659000      656        M 0x800030b4 bne     a2, a1, pc - 8         #; a2  = 0x1001fff4, a1  = 0x10020000, taken, goto 0x800030ac
+  660000      657        M 0x800030ac sb      zero, 0(a2)            #; a2  = 0x1001fff4, 0 ~~> Byte[0x1001fff4]
+  661000      658        M 0x800030b0 addi    a2, a2, 1              #; a2  = 0x1001fff4, (wrb) a2  <-- 0x1001fff5
+  662000      659        M 0x800030b4 bne     a2, a1, pc - 8         #; a2  = 0x1001fff5, a1  = 0x10020000, taken, goto 0x800030ac
+  663000      660        M 0x800030ac sb      zero, 0(a2)            #; a2  = 0x1001fff5, 0 ~~> Byte[0x1001fff5]
+  664000      661        M 0x800030b0 addi    a2, a2, 1              #; a2  = 0x1001fff5, (wrb) a2  <-- 0x1001fff6
+  665000      662        M 0x800030b4 bne     a2, a1, pc - 8         #; a2  = 0x1001fff6, a1  = 0x10020000, taken, goto 0x800030ac
+  666000      663        M 0x800030ac sb      zero, 0(a2)            #; a2  = 0x1001fff6, 0 ~~> Byte[0x1001fff6]
+  667000      664        M 0x800030b0 addi    a2, a2, 1              #; a2  = 0x1001fff6, (wrb) a2  <-- 0x1001fff7
+  668000      665        M 0x800030b4 bne     a2, a1, pc - 8         #; a2  = 0x1001fff7, a1  = 0x10020000, taken, goto 0x800030ac
+  669000      666        M 0x800030ac sb      zero, 0(a2)            #; a2  = 0x1001fff7, 0 ~~> Byte[0x1001fff7]
+  670000      667        M 0x800030b0 addi    a2, a2, 1              #; a2  = 0x1001fff7, (wrb) a2  <-- 0x1001fff8
+  671000      668        M 0x800030b4 bne     a2, a1, pc - 8         #; a2  = 0x1001fff8, a1  = 0x10020000, taken, goto 0x800030ac
+  672000      669        M 0x800030ac sb      zero, 0(a2)            #; a2  = 0x1001fff8, 0 ~~> Byte[0x1001fff8]
+  673000      670        M 0x800030b0 addi    a2, a2, 1              #; a2  = 0x1001fff8, (wrb) a2  <-- 0x1001fff9
+  674000      671        M 0x800030b4 bne     a2, a1, pc - 8         #; a2  = 0x1001fff9, a1  = 0x10020000, taken, goto 0x800030ac
+  675000      672        M 0x800030ac sb      zero, 0(a2)            #; a2  = 0x1001fff9, 0 ~~> Byte[0x1001fff9]
+  676000      673        M 0x800030b0 addi    a2, a2, 1              #; a2  = 0x1001fff9, (wrb) a2  <-- 0x1001fffa
+  677000      674        M 0x800030b4 bne     a2, a1, pc - 8         #; a2  = 0x1001fffa, a1  = 0x10020000, taken, goto 0x800030ac
+  678000      675        M 0x800030ac sb      zero, 0(a2)            #; a2  = 0x1001fffa, 0 ~~> Byte[0x1001fffa]
+  679000      676        M 0x800030b0 addi    a2, a2, 1              #; a2  = 0x1001fffa, (wrb) a2  <-- 0x1001fffb
+  680000      677        M 0x800030b4 bne     a2, a1, pc - 8         #; a2  = 0x1001fffb, a1  = 0x10020000, taken, goto 0x800030ac
+  681000      678        M 0x800030ac sb      zero, 0(a2)            #; a2  = 0x1001fffb, 0 ~~> Byte[0x1001fffb]
+  682000      679        M 0x800030b0 addi    a2, a2, 1              #; a2  = 0x1001fffb, (wrb) a2  <-- 0x1001fffc
+  683000      680        M 0x800030b4 bne     a2, a1, pc - 8         #; a2  = 0x1001fffc, a1  = 0x10020000, taken, goto 0x800030ac
+  684000      681        M 0x800030ac sb      zero, 0(a2)            #; a2  = 0x1001fffc, 0 ~~> Byte[0x1001fffc]
+  685000      682        M 0x800030b0 addi    a2, a2, 1              #; a2  = 0x1001fffc, (wrb) a2  <-- 0x1001fffd
+  686000      683        M 0x800030b4 bne     a2, a1, pc - 8         #; a2  = 0x1001fffd, a1  = 0x10020000, taken, goto 0x800030ac
+  687000      684        M 0x800030ac sb      zero, 0(a2)            #; a2  = 0x1001fffd, 0 ~~> Byte[0x1001fffd]
+  688000      685        M 0x800030b0 addi    a2, a2, 1              #; a2  = 0x1001fffd, (wrb) a2  <-- 0x1001fffe
+  689000      686        M 0x800030b4 bne     a2, a1, pc - 8         #; a2  = 0x1001fffe, a1  = 0x10020000, taken, goto 0x800030ac
+  690000      687        M 0x800030ac sb      zero, 0(a2)            #; a2  = 0x1001fffe, 0 ~~> Byte[0x1001fffe]
+  691000      688        M 0x800030b0 addi    a2, a2, 1              #; a2  = 0x1001fffe, (wrb) a2  <-- 0x1001ffff
+  692000      689        M 0x800030b4 bne     a2, a1, pc - 8         #; a2  = 0x1001ffff, a1  = 0x10020000, taken, goto 0x800030ac
+  693000      690        M 0x800030ac sb      zero, 0(a2)            #; a2  = 0x1001ffff, 0 ~~> Byte[0x1001ffff]
+  694000      691        M 0x800030b0 addi    a2, a2, 1              #; a2  = 0x1001ffff, (wrb) a2  <-- 0x10020000
+  695000      692        M 0x800030b4 bne     a2, a1, pc - 8         #; a2  = 0x10020000, a1  = 0x10020000, not taken
+  696000      693        M 0x800030b8 lw      a0, 0(a0)              #; a0  = 0x1001fbd8, a0  <~~ Word[0x1001fbd8]
+  697000      694        M 0x800030bc lui     a1, 0x10000            #; (wrb) a1  <-- 0x10000000
+  699000      696        M                                           #; (lsu) a0  <-- 0x1001fff0
+  710000      707        M 0x800030c0 lui     a2, 0x20               #; (wrb) a2  <-- 0x00020000
+  711000      708        M 0x800030c4 auipc   a3, 0x0                #; (wrb) a3  <-- 0x800030c4
+  712000      709        M 0x800030c8 sw      a1, 4(a0)              #; a0  = 0x1001fff0, 0x10000000 ~~> Word[0x1001fff4]
+  713000      710        M 0x800030cc sw      a2, 8(a0)              #; a0  = 0x1001fff0, 0x00020000 ~~> Word[0x1001fff8]
+  714000      711        M 0x800030d0 sw      a1, 12(a0)             #; a0  = 0x1001fff0, 0x10000000 ~~> Word[0x1001fffc]
+  715000      712        M 0x800030d4 auipc   a0, 0x0                #; (wrb) a0  <-- 0x800030d4
+  716000      713        M 0x800030d8 addi    a1, a3, 1988           #; a3  = 0x800030c4, (wrb) a1  <-- 0x80003888
+  717000      714        M 0x800030dc addi    a0, a0, 1956           #; a0  = 0x800030d4, (wrb) a0  <-- 0x80003878
+  724000      721        M 0x800030e0 addi    a1, a1, 7              #; a1  = 0x80003888, (wrb) a1  <-- 0x8000388f
+  725000      722        M 0x800030e4 andi    a1, a1, -8             #; a1  = 0x8000388f, (wrb) a1  <-- 0x80003888
+  726000      723        M 0x800030e8 sw      a1, 0(a0)              #; a0  = 0x80003878, 0x80003888 ~~> Word[0x80003878]
+  727000      724        M 0x800030ec sw      zero, 4(a0)            #; a0  = 0x80003878, 0 ~~> Word[0x8000387c]
+  728000      725        M 0x800030f0 sw      a1, 8(a0)              #; a0  = 0x80003878, 0x80003888 ~~> Word[0x80003880]
+  729000      726        M 0x800030f4 csrs    unknown_7c2, zero      #; csr@7c2 = 0
+  731000      728        M 0x800030f8 jal     pc - 0x2548            #; (wrb) ra  <-- 0x800030fc, goto 0x80000bb0
+  732000      729        M 0x80000bb0 addi    sp, sp, -96            #; sp  = 0x1001fbb8, (wrb) sp  <-- 0x1001fb58
+  733000      730        M 0x80000bb4 sw      ra, 92(sp)             #; sp  = 0x1001fb58, 0x800030fc ~~> Word[0x1001fbb4]
+  741000      738        M 0x80000bb8 sw      s0, 88(sp)             #; sp  = 0x1001fb58, 1 ~~> Word[0x1001fbb0]
+  742000      739        M 0x80000bbc sw      s1, 84(sp)             #; sp  = 0x1001fb58, 1 ~~> Word[0x1001fbac]
+  746000      743        M 0x80000bc0 auipc   a0, 0x2                #; (wrb) a0  <-- 0x80002bc0
+  747000      744        M 0x80000bc4 li      a1, 8                  #; (wrb) a1  <-- 8
+  748000      745        M 0x80000bc8 li      a2, 1                  #; (wrb) a2  <-- 1
+  749000      746        M 0x80000bcc auipc   a3, 0x2                #; (wrb) a3  <-- 0x80002bcc
+  750000      747        M 0x80000bd0 auipc   a4, 0x2                #; (wrb) a4  <-- 0x80002bd0
+  751000      748        M 0x80000bd4 addi    a0, a0, 1496           #; a0  = 0x80002bc0, (wrb) a0  <-- 0x80003198
+  754000      751        M 0x80000bd8 sw      a1, 72(sp)             #; sp  = 0x1001fb58, 8 ~~> Word[0x1001fba0]
+  755000      752        M 0x80000bdc sw      a1, 76(sp)             #; sp  = 0x1001fb58, 8 ~~> Word[0x1001fba4]
+  760000      757        M 0x80000be0 sw      a2, 80(sp)             #; sp  = 0x1001fb58, 1 ~~> Word[0x1001fba8]
+  761000      758        M 0x80000be4 addi    a3, a3, 1548           #; a3  = 0x80002bcc, (wrb) a3  <-- 0x800031d8
+  762000      759        M 0x80000be8 sw      a1, 44(sp)             #; sp  = 0x1001fb58, 8 ~~> Word[0x1001fb84]
+  763000      760        M 0x80000bec sw      a1, 48(sp)             #; sp  = 0x1001fb58, 8 ~~> Word[0x1001fb88]
+  764000      761        M 0x80000bf0 sw      a2, 52(sp)             #; sp  = 0x1001fb58, 1 ~~> Word[0x1001fb8c]
+  765000      762        M 0x80000bf4 addi    a4, a4, 1608           #; a4  = 0x80002bd0, (wrb) a4  <-- 0x80003218
+  766000      763        M 0x80000bf8 sw      a0, 56(sp)             #; sp  = 0x1001fb58, 0x80003198 ~~> Word[0x1001fb90]
+  767000      764        M 0x80000bfc sw      a0, 60(sp)             #; sp  = 0x1001fb58, 0x80003198 ~~> Word[0x1001fb94]
+  774000      771        M 0x80000c00 sw      zero, 64(sp)           #; sp  = 0x1001fb58, 0 ~~> Word[0x1001fb98]
+  775000      772        M 0x80000c04 sw      a1, 68(sp)             #; sp  = 0x1001fb58, 8 ~~> Word[0x1001fb9c]
+  776000      773        M 0x80000c08 sw      a3, 28(sp)             #; sp  = 0x1001fb58, 0x800031d8 ~~> Word[0x1001fb74]
+  777000      774        M 0x80000c0c sw      a3, 32(sp)             #; sp  = 0x1001fb58, 0x800031d8 ~~> Word[0x1001fb78]
+  778000      775        M 0x80000c10 sw      zero, 36(sp)           #; sp  = 0x1001fb58, 0 ~~> Word[0x1001fb7c]
+  779000      776        M 0x80000c14 sw      a1, 40(sp)             #; sp  = 0x1001fb58, 8 ~~> Word[0x1001fb80]
+  780000      777        M 0x80000c18 sw      a4, 0(sp)              #; sp  = 0x1001fb58, 0x80003218 ~~> Word[0x1001fb58]
+  781000      778        M 0x80000c1c sw      a4, 4(sp)              #; sp  = 0x1001fb58, 0x80003218 ~~> Word[0x1001fb5c]
+  788000      785        M 0x80000c20 sw      zero, 8(sp)            #; sp  = 0x1001fb58, 0 ~~> Word[0x1001fb60]
+  789000      786        M 0x80000c24 sw      a1, 12(sp)             #; sp  = 0x1001fb58, 8 ~~> Word[0x1001fb64]
+  790000      787        M 0x80000c28 sw      a1, 16(sp)             #; sp  = 0x1001fb58, 8 ~~> Word[0x1001fb68]
+  791000      788        M 0x80000c2c sw      a1, 20(sp)             #; sp  = 0x1001fb58, 8 ~~> Word[0x1001fb6c]
+  792000      789        M 0x80000c30 sw      a2, 24(sp)             #; sp  = 0x1001fb58, 1 ~~> Word[0x1001fb70]
+  793000      790        M 0x80000c34 addi    a0, sp, 56             #; sp  = 0x1001fb58, (wrb) a0  <-- 0x1001fb90
+  794000      791        M 0x80000c38 addi    a1, sp, 28             #; sp  = 0x1001fb58, (wrb) a1  <-- 0x1001fb74
+  795000      792        M 0x80000c3c mv      a2, sp                 #; sp  = 0x1001fb58, (wrb) a2  <-- 0x1001fb58
+  802000      799        M 0x80000c40 jal     pc - 0x9a0             #; (wrb) ra  <-- 0x80000c44, goto 0x800002a0
+  816000      813        M 0x800002a0 addi    sp, sp, -80            #; sp  = 0x1001fb58, (wrb) sp  <-- 0x1001fb08
+  817000      814        M 0x800002a4 sw      ra, 76(sp)             #; sp  = 0x1001fb08, 0x80000c44 ~~> Word[0x1001fb54]
+  818000      815        M 0x800002a8 sw      s0, 72(sp)             #; sp  = 0x1001fb08, 1 ~~> Word[0x1001fb50]
+  819000      816        M 0x800002ac sw      s1, 68(sp)             #; sp  = 0x1001fb08, 1 ~~> Word[0x1001fb4c]
+  820000      817        M 0x800002b0 sw      s2, 64(sp)             #; sp  = 0x1001fb08, 0x80003864 ~~> Word[0x1001fb48]
+  821000      818        M 0x800002b4 sw      s3, 60(sp)             #; sp  = 0x1001fb08, 0 ~~> Word[0x1001fb44]
+  822000      819        M 0x800002b8 sw      s4, 56(sp)             #; sp  = 0x1001fb08, 0 ~~> Word[0x1001fb40]
+  823000      820        M 0x800002bc sw      s5, 52(sp)             #; sp  = 0x1001fb08, 0 ~~> Word[0x1001fb3c]
+  830000      827        M 0x800002c0 lw      t1, 0(a0)              #; a0  = 0x1001fb90, t1  <~~ Word[0x1001fb90]
+  833000      830        M                                           #; (lsu) t1  <-- 0x80003198
+  834000      831        M 0x800002c4 lw      t2, 4(a0)              #; a0  = 0x1001fb90, t2  <~~ Word[0x1001fb94]
+  837000      834        M                                           #; (lsu) t2  <-- 0x80003198
+  838000      835        M 0x800002c8 lw      t0, 8(a0)              #; a0  = 0x1001fb90, t0  <~~ Word[0x1001fb98]
+  841000      838        M                                           #; (lsu) t0  <-- 0
+  842000      839        M 0x800002cc lw      a3, 12(a0)             #; a0  = 0x1001fb90, a3  <~~ Word[0x1001fb9c]
+  845000      842        M                                           #; (lsu) a3  <-- 8
+  846000      843        M 0x800002d0 lw      a4, 16(a0)             #; a0  = 0x1001fb90, a4  <~~ Word[0x1001fba0]
+  849000      846        M                                           #; (lsu) a4  <-- 8
+  850000      847        M 0x800002d4 lw      a5, 20(a0)             #; a0  = 0x1001fb90, a5  <~~ Word[0x1001fba4]
+  853000      850        M                                           #; (lsu) a5  <-- 8
+  854000      851        M 0x800002d8 lw      a6, 24(a0)             #; a0  = 0x1001fb90, a6  <~~ Word[0x1001fba8]
+  857000      854        M                                           #; (lsu) a6  <-- 1
+  858000      855        M 0x800002dc lw      a7, 0(a1)              #; a1  = 0x1001fb74, a7  <~~ Word[0x1001fb74]
+  861000      858        M                                           #; (lsu) a7  <-- 0x800031d8
+  862000      859        M 0x800002e0 lw      a0, 4(a1)              #; a1  = 0x1001fb74, a0  <~~ Word[0x1001fb78]
+  865000      862        M                                           #; (lsu) a0  <-- 0x800031d8
+  866000      863        M 0x800002e4 lw      t3, 8(a1)              #; a1  = 0x1001fb74, t3  <~~ Word[0x1001fb7c]
+  869000      866        M                                           #; (lsu) t3  <-- 0
+  870000      867        M 0x800002e8 lw      t4, 12(a1)             #; a1  = 0x1001fb74, t4  <~~ Word[0x1001fb80]
+  873000      870        M                                           #; (lsu) t4  <-- 8
+  874000      871        M 0x800002ec lw      t5, 16(a1)             #; a1  = 0x1001fb74, t5  <~~ Word[0x1001fb84]
+  877000      874        M                                           #; (lsu) t5  <-- 8
+  878000      875        M 0x800002f0 lw      t6, 20(a1)             #; a1  = 0x1001fb74, t6  <~~ Word[0x1001fb88]
+  881000      878        M                                           #; (lsu) t6  <-- 8
+  882000      879        M 0x800002f4 lw      a1, 24(a1)             #; a1  = 0x1001fb74, a1  <~~ Word[0x1001fb8c]
+  885000      882        M                                           #; (lsu) a1  <-- 1
+  886000      883        M 0x800002f8 lw      s0, 0(a2)              #; a2  = 0x1001fb58, s0  <~~ Word[0x1001fb58]
+  889000      886        M                                           #; (lsu) s0  <-- 0x80003218
+  890000      887        M 0x800002fc lw      s1, 4(a2)              #; a2  = 0x1001fb58, s1  <~~ Word[0x1001fb5c]
+  893000      890        M                                           #; (lsu) s1  <-- 0x80003218
+  894000      891        M 0x80000300 lw      s2, 8(a2)              #; a2  = 0x1001fb58, s2  <~~ Word[0x1001fb60]
+  897000      894        M                                           #; (lsu) s2  <-- 0
+  898000      895        M 0x80000304 lw      s3, 12(a2)             #; a2  = 0x1001fb58, s3  <~~ Word[0x1001fb64]
+  901000      898        M                                           #; (lsu) s3  <-- 8
+  902000      899        M 0x80000308 lw      s4, 16(a2)             #; a2  = 0x1001fb58, s4  <~~ Word[0x1001fb68]
+  905000      902        M                                           #; (lsu) s4  <-- 8
+  906000      903        M 0x8000030c lw      s5, 20(a2)             #; a2  = 0x1001fb58, s5  <~~ Word[0x1001fb6c]
+  909000      906        M                                           #; (lsu) s5  <-- 8
+  910000      907        M 0x80000310 lw      a2, 24(a2)             #; a2  = 0x1001fb58, a2  <~~ Word[0x1001fb70]
+  913000      910        M                                           #; (lsu) a2  <-- 1
+  914000      911        M 0x80000314 sw      a2, 48(sp)             #; sp  = 0x1001fb08, 1 ~~> Word[0x1001fb38]
+  915000      912        M 0x80000318 sw      s2, 32(sp)             #; sp  = 0x1001fb08, 0 ~~> Word[0x1001fb28]
+  916000      913        M 0x8000031c sw      s3, 36(sp)             #; sp  = 0x1001fb08, 8 ~~> Word[0x1001fb2c]
+  917000      914        M 0x80000320 sw      s4, 40(sp)             #; sp  = 0x1001fb08, 8 ~~> Word[0x1001fb30]
+  918000      915        M 0x80000324 sw      s5, 44(sp)             #; sp  = 0x1001fb08, 8 ~~> Word[0x1001fb34]
+  919000      916        M 0x80000328 sw      t6, 16(sp)             #; sp  = 0x1001fb08, 8 ~~> Word[0x1001fb18]
+  920000      917        M 0x8000032c sw      a1, 20(sp)             #; sp  = 0x1001fb08, 1 ~~> Word[0x1001fb1c]
+  921000      918        M 0x80000330 sw      s0, 24(sp)             #; sp  = 0x1001fb08, 0x80003218 ~~> Word[0x1001fb20]
+  922000      919        M 0x80000334 sw      s1, 28(sp)             #; sp  = 0x1001fb08, 0x80003218 ~~> Word[0x1001fb24]
+  923000      920        M 0x80000338 sw      a0, 0(sp)              #; sp  = 0x1001fb08, 0x800031d8 ~~> Word[0x1001fb08]
+  924000      921        M 0x8000033c sw      t3, 4(sp)              #; sp  = 0x1001fb08, 0 ~~> Word[0x1001fb0c]
+  931000      928        M 0x80000340 sw      t4, 8(sp)              #; sp  = 0x1001fb08, 8 ~~> Word[0x1001fb10]
+  932000      929        M 0x80000344 sw      t5, 12(sp)             #; sp  = 0x1001fb08, 8 ~~> Word[0x1001fb14]
+  933000      930        M 0x80000348 mv      a0, t1                 #; t1  = 0x80003198, (wrb) a0  <-- 0x80003198
+  934000      931        M 0x8000034c mv      a1, t2                 #; t2  = 0x80003198, (wrb) a1  <-- 0x80003198
+  935000      932        M 0x80000350 mv      a2, t0                 #; t0  = 0, (wrb) a2  <-- 0
+  936000      933        M 0x80000354 jal     pc - 0x174             #; (wrb) ra  <-- 0x80000358, goto 0x800001e0
+  945000      942        M 0x800001e0 addi    sp, sp, -80            #; sp  = 0x1001fb08, (wrb) sp  <-- 0x1001fab8
+  946000      943        M 0x800001e4 sw      ra, 76(sp)             #; sp  = 0x1001fab8, 0x80000358 ~~> Word[0x1001fb04]
+  947000      944        M 0x800001e8 sw      s0, 72(sp)             #; sp  = 0x1001fab8, 0x80003218 ~~> Word[0x1001fb00]
+  948000      945        M 0x800001ec sw      s1, 68(sp)             #; sp  = 0x1001fab8, 0x80003218 ~~> Word[0x1001fafc]
+  949000      946        M 0x800001f0 sw      s2, 64(sp)             #; sp  = 0x1001fab8, 0 ~~> Word[0x1001faf8]
+  950000      947        M 0x800001f4 lw      s1, 108(sp)            #; sp  = 0x1001fab8, s1  <~~ Word[0x1001fb24]
+  953000      950        M                                           #; (lsu) s1  <-- 0x80003218
+  954000      951        M 0x800001f8 lw      s2, 80(sp)             #; sp  = 0x1001fab8, s2  <~~ Word[0x1001fb08]
+  955000      952        M 0x800001fc mv      s0, a1                 #; a1  = 0x80003198, (wrb) s0  <-- 0x80003198
+  957000      954        M                                           #; (lsu) s2  <-- 0x800031d8
+  959000      956        M 0x80000200 jal     pc + 0x9a0             #; (wrb) ra  <-- 0x80000204, goto 0x80000ba0
+  963000      960        M 0x80000ba0 csrr    a0, unknown_bc3        #; csr@bc3 = 0x00020001, (wrb) a0  <-- 0x00020001
+  964000      961        M 0x80000ba4 slli    a0, a0, 16             #; a0  = 0x00020001, (wrb) a0  <-- 0x00010000
+  965000      962        M 0x80000ba8 srli    a0, a0, 16             #; a0  = 0x00010000, (wrb) a0  <-- 1
+  966000      963        M 0x80000bac ret                            #; ra  = 0x80000204, goto 0x80000204
+  967000      964        M 0x80000204 li      a1, 1                  #; (wrb) a1  <-- 1
+  968000      965        M 0x80000208 beq     a0, a1, pc + 36        #; a0  = 1, a1  = 1, taken, goto 0x8000022c
+  993000      990        M 0x8000022c sw      s2, 0(sp)              #; sp  = 0x1001fab8, 0x800031d8 ~~> Word[0x1001fab8]
+  994000      991        M 0x80000230 sw      s1, 28(sp)             #; sp  = 0x1001fab8, 0x80003218 ~~> Word[0x1001fad4]
+  995000      992        M 0x80000234 mv      a1, s0                 #; s0  = 0x80003198, (wrb) a1  <-- 0x80003198
+  996000      993        M 0x80000238 jal     pc + 0x5dc             #; (wrb) ra  <-- 0x8000023c, goto 0x80000814
+ 1007000     1004        M 0x80000814 addi    sp, sp, -32            #; sp  = 0x1001fab8, (wrb) sp  <-- 0x1001fa98
+ 1008000     1005        M 0x80000818 sw      ra, 28(sp)             #; sp  = 0x1001fa98, 0x8000023c ~~> Word[0x1001fab4]
+ 1009000     1006        M 0x8000081c sw      s0, 24(sp)             #; sp  = 0x1001fa98, 0x80003198 ~~> Word[0x1001fab0]
+ 1021000     1018        M 0x80000820 sw      s1, 20(sp)             #; sp  = 0x1001fa98, 0x80003218 ~~> Word[0x1001faac]
+ 1022000     1019        M 0x80000824 sw      s2, 16(sp)             #; sp  = 0x1001fa98, 0x800031d8 ~~> Word[0x1001faa8]
+ 1023000     1020        M 0x80000828 sw      s3, 12(sp)             #; sp  = 0x1001fa98, 8 ~~> Word[0x1001faa4]
+ 1024000     1021        M 0x8000082c lw      s0, 60(sp)             #; sp  = 0x1001fa98, s0  <~~ Word[0x1001fad4]
+ 1027000     1024        M                                           #; (lsu) s0  <-- 0x80003218
+ 1028000     1025        M 0x80000830 lw      s2, 32(sp)             #; sp  = 0x1001fa98, s2  <~~ Word[0x1001fab8]
+ 1029000     1026        M 0x80000834 mv      s1, a1                 #; a1  = 0x80003198, (wrb) s1  <-- 0x80003198
+ 1030000     1027        M 0x80000838 lui     s3, 0x10000            #; (wrb) s3  <-- 0x10000000
+ 1031000     1028        M 0x8000083c li      a2, 1                  #; (wrb) a2  <-- 1
+ 1032000     1029        M                                           #; (lsu) s2  <-- 0x800031d8
+ 1035000     1032        M 0x80000840 li      a3, 8                  #; (wrb) a3  <-- 8
+ 1036000     1033        M 0x80000844 li      a4, 1                  #; (wrb) a4  <-- 1
+ 1037000     1034        M 0x80000848 addi    a1, s3, 576            #; s3  = 0x10000000, (wrb) a1  <-- 0x10000240
+ 1038000     1035        M 0x8000084c li      a5, 8                  #; (wrb) a5  <-- 8
+ 1039000     1036        M 0x80000850 mv      a0, s2                 #; s2  = 0x800031d8, (wrb) a0  <-- 0x800031d8
+ 1040000     1037        M 0x80000854 jal     pc + 0x304             #; (wrb) ra  <-- 0x80000858, goto 0x80000b58
+ 1041000     1038        M 0x80000b58 mv      t0, a1                 #; a1  = 0x10000240, (wrb) t0  <-- 0x10000240
+ 1042000     1039        M 0x80000b5c csrr    a1, unknown_bc2        #; csr@bc2 = 0, (wrb) a1  <-- 0
+ 1055000     1052        M 0x80000b60 beqz    a2, pc + 52            #; a2  = 1, not taken
+ 1056000     1053        M 0x80000b64 mv      a7, a5                 #; a5  = 8, (wrb) a7  <-- 8
+ 1057000     1054        M 0x80000b68 mv      a5, a4                 #; a4  = 1, (wrb) a5  <-- 1
+ 1058000     1055        M 0x80000b6c mv      a6, a3                 #; a3  = 8, (wrb) a6  <-- 8
+ 1059000     1056        M 0x80000b70 mv      a4, a2                 #; a2  = 1, (wrb) a4  <-- 1
+ 1060000     1057        M 0x80000b74 mv      a3, a1                 #; a1  = 0, (wrb) a3  <-- 0
+ 1061000     1058        M 0x80000b78 mv      a2, a0                 #; a0  = 0x800031d8, (wrb) a2  <-- 0x800031d8
+ 1062000     1059        M 0x80000b7c dmsrc   a2, a3                 #; a2  = 0x800031d8, a3  = 0
+ 1069000     1066        M 0x80000b80 mv      a0, t0                 #; t0  = 0x10000240, (wrb) a0  <-- 0x10000240
+ 1070000     1067        M 0x80000b84 dmdst   a0, a1                 #; a0  = 0x10000240, a1  = 0
+ 1071000     1068        M 0x80000b88 dmstr   a6, a5                 #; a6  = 8, a5  = 1
+ 1072000     1069        M 0x80000b8c dmrep   a7                     #; a7  = 8
+ 1073000     1070        M 0x80000b90 dmcpyi  a0, a4, 2              #; a4  = 1
+ 1074000     1071        M 0x80000b94 dmstati t0, 2                  #; 
+ 1076000     1073        M                                           #; (acc) a0  <-- 0
+ 1077000     1074        M                                           #; (acc) t0  <-- 1
+ 1078000     1075        M 0x80000b98 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b94
+ 1079000     1076        M 0x80000b94 dmstati t0, 2                  #; 
+ 1082000     1079        M                                           #; (acc) t0  <-- 1
+ 1083000     1080        M 0x80000b98 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b94
+ 1084000     1081        M 0x80000b94 dmstati t0, 2                  #; 
+ 1087000     1084        M                                           #; (acc) t0  <-- 1
+ 1088000     1085        M 0x80000b98 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b94
+ 1089000     1086        M 0x80000b94 dmstati t0, 2                  #; 
+ 1092000     1089        M                                           #; (acc) t0  <-- 1
+ 1093000     1090        M 0x80000b98 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b94
+ 1094000     1091        M 0x80000b94 dmstati t0, 2                  #; 
+ 1097000     1094        M                                           #; (acc) t0  <-- 1
+ 1098000     1095        M 0x80000b98 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b94
+ 1099000     1096        M 0x80000b94 dmstati t0, 2                  #; 
+ 1102000     1099        M                                           #; (acc) t0  <-- 1
+ 1103000     1100        M 0x80000b98 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b94
+ 1104000     1101        M 0x80000b94 dmstati t0, 2                  #; 
+ 1107000     1104        M                                           #; (acc) t0  <-- 1
+ 1108000     1105        M 0x80000b98 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b94
+ 1109000     1106        M 0x80000b94 dmstati t0, 2                  #; 
+ 1112000     1109        M                                           #; (acc) t0  <-- 0
+ 1113000     1110        M 0x80000b98 bnez    t0, pc - 4             #; t0  = 0, not taken
+ 1114000     1111        M 0x80000b9c ret                            #; ra  = 0x80000858, goto 0x80000858
+ 1115000     1112        M 0x80000858 addi    a0, s2, 1              #; s2  = 0x800031d8, (wrb) a0  <-- 0x800031d9
+ 1116000     1113        M 0x8000085c addi    a1, s3, 584            #; s3  = 0x10000000, (wrb) a1  <-- 0x10000248
+ 1130000     1127        M 0x80000860 li      a2, 1                  #; (wrb) a2  <-- 1
+ 1131000     1128        M 0x80000864 li      a3, 8                  #; (wrb) a3  <-- 8
+ 1132000     1129        M 0x80000868 li      a4, 1                  #; (wrb) a4  <-- 1
+ 1133000     1130        M 0x8000086c li      a5, 8                  #; (wrb) a5  <-- 8
+ 1134000     1131        M 0x80000870 jal     pc + 0x2e8             #; (wrb) ra  <-- 0x80000874, goto 0x80000b58
+ 1135000     1132        M 0x80000b58 mv      t0, a1                 #; a1  = 0x10000248, (wrb) t0  <-- 0x10000248
+ 1136000     1133        M 0x80000b5c csrr    a1, unknown_bc2        #; csr@bc2 = 0, (wrb) a1  <-- 0
+ 1137000     1134        M 0x80000b60 beqz    a2, pc + 52            #; a2  = 1, not taken
+ 1138000     1135        M 0x80000b64 mv      a7, a5                 #; a5  = 8, (wrb) a7  <-- 8
+ 1139000     1136        M 0x80000b68 mv      a5, a4                 #; a4  = 1, (wrb) a5  <-- 1
+ 1140000     1137        M 0x80000b6c mv      a6, a3                 #; a3  = 8, (wrb) a6  <-- 8
+ 1141000     1138        M 0x80000b70 mv      a4, a2                 #; a2  = 1, (wrb) a4  <-- 1
+ 1142000     1139        M 0x80000b74 mv      a3, a1                 #; a1  = 0, (wrb) a3  <-- 0
+ 1143000     1140        M 0x80000b78 mv      a2, a0                 #; a0  = 0x800031d9, (wrb) a2  <-- 0x800031d9
+ 1144000     1141        M 0x80000b7c dmsrc   a2, a3                 #; a2  = 0x800031d9, a3  = 0
+ 1145000     1142        M 0x80000b80 mv      a0, t0                 #; t0  = 0x10000248, (wrb) a0  <-- 0x10000248
+ 1146000     1143        M 0x80000b84 dmdst   a0, a1                 #; a0  = 0x10000248, a1  = 0
+ 1147000     1144        M 0x80000b88 dmstr   a6, a5                 #; a6  = 8, a5  = 1
+ 1148000     1145        M 0x80000b8c dmrep   a7                     #; a7  = 8
+ 1149000     1146        M 0x80000b90 dmcpyi  a0, a4, 2              #; a4  = 1
+ 1150000     1147        M 0x80000b94 dmstati t0, 2                  #; 
+ 1152000     1149        M                                           #; (acc) a0  <-- 1
+ 1153000     1150        M                                           #; (acc) t0  <-- 1
+ 1154000     1151        M 0x80000b98 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b94
+ 1155000     1152        M 0x80000b94 dmstati t0, 2                  #; 
+ 1158000     1155        M                                           #; (acc) t0  <-- 1
+ 1159000     1156        M 0x80000b98 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b94
+ 1160000     1157        M 0x80000b94 dmstati t0, 2                  #; 
+ 1163000     1160        M                                           #; (acc) t0  <-- 1
+ 1164000     1161        M 0x80000b98 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b94
+ 1165000     1162        M 0x80000b94 dmstati t0, 2                  #; 
+ 1168000     1165        M                                           #; (acc) t0  <-- 1
+ 1169000     1166        M 0x80000b98 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b94
+ 1170000     1167        M 0x80000b94 dmstati t0, 2                  #; 
+ 1173000     1170        M                                           #; (acc) t0  <-- 1
+ 1174000     1171        M 0x80000b98 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b94
+ 1175000     1172        M 0x80000b94 dmstati t0, 2                  #; 
+ 1178000     1175        M                                           #; (acc) t0  <-- 1
+ 1179000     1176        M 0x80000b98 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b94
+ 1180000     1177        M 0x80000b94 dmstati t0, 2                  #; 
+ 1183000     1180        M                                           #; (acc) t0  <-- 1
+ 1184000     1181        M 0x80000b98 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b94
+ 1185000     1182        M 0x80000b94 dmstati t0, 2                  #; 
+ 1188000     1185        M                                           #; (acc) t0  <-- 0
+ 1189000     1186        M 0x80000b98 bnez    t0, pc - 4             #; t0  = 0, not taken
+ 1190000     1187        M 0x80000b9c ret                            #; ra  = 0x80000874, goto 0x80000874
+ 1191000     1188        M 0x80000874 addi    a0, s2, 2              #; s2  = 0x800031d8, (wrb) a0  <-- 0x800031da
+ 1192000     1189        M 0x80000878 addi    a1, s3, 592            #; s3  = 0x10000000, (wrb) a1  <-- 0x10000250
+ 1193000     1190        M 0x8000087c li      a2, 1                  #; (wrb) a2  <-- 1
+ 1205000     1202        M 0x80000880 li      a3, 8                  #; (wrb) a3  <-- 8
+ 1206000     1203        M 0x80000884 li      a4, 1                  #; (wrb) a4  <-- 1
+ 1207000     1204        M 0x80000888 li      a5, 8                  #; (wrb) a5  <-- 8
+ 1208000     1205        M 0x8000088c jal     pc + 0x2cc             #; (wrb) ra  <-- 0x80000890, goto 0x80000b58
+ 1209000     1206        M 0x80000b58 mv      t0, a1                 #; a1  = 0x10000250, (wrb) t0  <-- 0x10000250
+ 1210000     1207        M 0x80000b5c csrr    a1, unknown_bc2        #; csr@bc2 = 0, (wrb) a1  <-- 0
+ 1211000     1208        M 0x80000b60 beqz    a2, pc + 52            #; a2  = 1, not taken
+ 1212000     1209        M 0x80000b64 mv      a7, a5                 #; a5  = 8, (wrb) a7  <-- 8
+ 1213000     1210        M 0x80000b68 mv      a5, a4                 #; a4  = 1, (wrb) a5  <-- 1
+ 1214000     1211        M 0x80000b6c mv      a6, a3                 #; a3  = 8, (wrb) a6  <-- 8
+ 1215000     1212        M 0x80000b70 mv      a4, a2                 #; a2  = 1, (wrb) a4  <-- 1
+ 1216000     1213        M 0x80000b74 mv      a3, a1                 #; a1  = 0, (wrb) a3  <-- 0
+ 1217000     1214        M 0x80000b78 mv      a2, a0                 #; a0  = 0x800031da, (wrb) a2  <-- 0x800031da
+ 1218000     1215        M 0x80000b7c dmsrc   a2, a3                 #; a2  = 0x800031da, a3  = 0
+ 1219000     1216        M 0x80000b80 mv      a0, t0                 #; t0  = 0x10000250, (wrb) a0  <-- 0x10000250
+ 1220000     1217        M 0x80000b84 dmdst   a0, a1                 #; a0  = 0x10000250, a1  = 0
+ 1221000     1218        M 0x80000b88 dmstr   a6, a5                 #; a6  = 8, a5  = 1
+ 1222000     1219        M 0x80000b8c dmrep   a7                     #; a7  = 8
+ 1223000     1220        M 0x80000b90 dmcpyi  a0, a4, 2              #; a4  = 1
+ 1224000     1221        M 0x80000b94 dmstati t0, 2                  #; 
+ 1226000     1223        M                                           #; (acc) a0  <-- 2
+ 1227000     1224        M                                           #; (acc) t0  <-- 1
+ 1228000     1225        M 0x80000b98 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b94
+ 1229000     1226        M 0x80000b94 dmstati t0, 2                  #; 
+ 1232000     1229        M                                           #; (acc) t0  <-- 1
+ 1233000     1230        M 0x80000b98 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b94
+ 1234000     1231        M 0x80000b94 dmstati t0, 2                  #; 
+ 1237000     1234        M                                           #; (acc) t0  <-- 1
+ 1238000     1235        M 0x80000b98 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b94
+ 1239000     1236        M 0x80000b94 dmstati t0, 2                  #; 
+ 1242000     1239        M                                           #; (acc) t0  <-- 1
+ 1243000     1240        M 0x80000b98 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b94
+ 1244000     1241        M 0x80000b94 dmstati t0, 2                  #; 
+ 1247000     1244        M                                           #; (acc) t0  <-- 1
+ 1248000     1245        M 0x80000b98 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b94
+ 1249000     1246        M 0x80000b94 dmstati t0, 2                  #; 
+ 1252000     1249        M                                           #; (acc) t0  <-- 1
+ 1253000     1250        M 0x80000b98 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b94
+ 1254000     1251        M 0x80000b94 dmstati t0, 2                  #; 
+ 1257000     1254        M                                           #; (acc) t0  <-- 1
+ 1258000     1255        M 0x80000b98 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b94
+ 1259000     1256        M 0x80000b94 dmstati t0, 2                  #; 
+ 1262000     1259        M                                           #; (acc) t0  <-- 0
+ 1263000     1260        M 0x80000b98 bnez    t0, pc - 4             #; t0  = 0, not taken
+ 1264000     1261        M 0x80000b9c ret                            #; ra  = 0x80000890, goto 0x80000890
+ 1265000     1262        M 0x80000890 addi    a0, s2, 3              #; s2  = 0x800031d8, (wrb) a0  <-- 0x800031db
+ 1266000     1263        M 0x80000894 addi    a1, s3, 600            #; s3  = 0x10000000, (wrb) a1  <-- 0x10000258
+ 1267000     1264        M 0x80000898 li      a2, 1                  #; (wrb) a2  <-- 1
+ 1268000     1265        M 0x8000089c li      a3, 8                  #; (wrb) a3  <-- 8
+ 1279000     1276        M 0x800008a0 li      a4, 1                  #; (wrb) a4  <-- 1
+ 1280000     1277        M 0x800008a4 li      a5, 8                  #; (wrb) a5  <-- 8
+ 1281000     1278        M 0x800008a8 jal     pc + 0x2b0             #; (wrb) ra  <-- 0x800008ac, goto 0x80000b58
+ 1282000     1279        M 0x80000b58 mv      t0, a1                 #; a1  = 0x10000258, (wrb) t0  <-- 0x10000258
+ 1283000     1280        M 0x80000b5c csrr    a1, unknown_bc2        #; csr@bc2 = 0, (wrb) a1  <-- 0
+ 1284000     1281        M 0x80000b60 beqz    a2, pc + 52            #; a2  = 1, not taken
+ 1285000     1282        M 0x80000b64 mv      a7, a5                 #; a5  = 8, (wrb) a7  <-- 8
+ 1286000     1283        M 0x80000b68 mv      a5, a4                 #; a4  = 1, (wrb) a5  <-- 1
+ 1287000     1284        M 0x80000b6c mv      a6, a3                 #; a3  = 8, (wrb) a6  <-- 8
+ 1288000     1285        M 0x80000b70 mv      a4, a2                 #; a2  = 1, (wrb) a4  <-- 1
+ 1289000     1286        M 0x80000b74 mv      a3, a1                 #; a1  = 0, (wrb) a3  <-- 0
+ 1290000     1287        M 0x80000b78 mv      a2, a0                 #; a0  = 0x800031db, (wrb) a2  <-- 0x800031db
+ 1291000     1288        M 0x80000b7c dmsrc   a2, a3                 #; a2  = 0x800031db, a3  = 0
+ 1292000     1289        M 0x80000b80 mv      a0, t0                 #; t0  = 0x10000258, (wrb) a0  <-- 0x10000258
+ 1293000     1290        M 0x80000b84 dmdst   a0, a1                 #; a0  = 0x10000258, a1  = 0
+ 1294000     1291        M 0x80000b88 dmstr   a6, a5                 #; a6  = 8, a5  = 1
+ 1295000     1292        M 0x80000b8c dmrep   a7                     #; a7  = 8
+ 1296000     1293        M 0x80000b90 dmcpyi  a0, a4, 2              #; a4  = 1
+ 1297000     1294        M 0x80000b94 dmstati t0, 2                  #; 
+ 1299000     1296        M                                           #; (acc) a0  <-- 3
+ 1300000     1297        M                                           #; (acc) t0  <-- 1
+ 1301000     1298        M 0x80000b98 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b94
+ 1302000     1299        M 0x80000b94 dmstati t0, 2                  #; 
+ 1305000     1302        M                                           #; (acc) t0  <-- 1
+ 1306000     1303        M 0x80000b98 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b94
+ 1307000     1304        M 0x80000b94 dmstati t0, 2                  #; 
+ 1310000     1307        M                                           #; (acc) t0  <-- 1
+ 1311000     1308        M 0x80000b98 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b94
+ 1312000     1309        M 0x80000b94 dmstati t0, 2                  #; 
+ 1315000     1312        M                                           #; (acc) t0  <-- 1
+ 1316000     1313        M 0x80000b98 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b94
+ 1317000     1314        M 0x80000b94 dmstati t0, 2                  #; 
+ 1320000     1317        M                                           #; (acc) t0  <-- 1
+ 1321000     1318        M 0x80000b98 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b94
+ 1322000     1319        M 0x80000b94 dmstati t0, 2                  #; 
+ 1325000     1322        M                                           #; (acc) t0  <-- 1
+ 1326000     1323        M 0x80000b98 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b94
+ 1327000     1324        M 0x80000b94 dmstati t0, 2                  #; 
+ 1330000     1327        M                                           #; (acc) t0  <-- 1
+ 1331000     1328        M 0x80000b98 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b94
+ 1332000     1329        M 0x80000b94 dmstati t0, 2                  #; 
+ 1335000     1332        M                                           #; (acc) t0  <-- 0
+ 1336000     1333        M 0x80000b98 bnez    t0, pc - 4             #; t0  = 0, not taken
+ 1337000     1334        M 0x80000b9c ret                            #; ra  = 0x800008ac, goto 0x800008ac
+ 1338000     1335        M 0x800008ac addi    a0, s2, 4              #; s2  = 0x800031d8, (wrb) a0  <-- 0x800031dc
+ 1339000     1336        M 0x800008b0 addi    a1, s3, 608            #; s3  = 0x10000000, (wrb) a1  <-- 0x10000260
+ 1340000     1337        M 0x800008b4 li      a2, 1                  #; (wrb) a2  <-- 1
+ 1341000     1338        M 0x800008b8 li      a3, 8                  #; (wrb) a3  <-- 8
+ 1342000     1339        M 0x800008bc li      a4, 1                  #; (wrb) a4  <-- 1
+ 1352000     1349        M 0x800008c0 li      a5, 8                  #; (wrb) a5  <-- 8
+ 1353000     1350        M 0x800008c4 jal     pc + 0x294             #; (wrb) ra  <-- 0x800008c8, goto 0x80000b58
+ 1354000     1351        M 0x80000b58 mv      t0, a1                 #; a1  = 0x10000260, (wrb) t0  <-- 0x10000260
+ 1355000     1352        M 0x80000b5c csrr    a1, unknown_bc2        #; csr@bc2 = 0, (wrb) a1  <-- 0
+ 1356000     1353        M 0x80000b60 beqz    a2, pc + 52            #; a2  = 1, not taken
+ 1357000     1354        M 0x80000b64 mv      a7, a5                 #; a5  = 8, (wrb) a7  <-- 8
+ 1358000     1355        M 0x80000b68 mv      a5, a4                 #; a4  = 1, (wrb) a5  <-- 1
+ 1359000     1356        M 0x80000b6c mv      a6, a3                 #; a3  = 8, (wrb) a6  <-- 8
+ 1360000     1357        M 0x80000b70 mv      a4, a2                 #; a2  = 1, (wrb) a4  <-- 1
+ 1361000     1358        M 0x80000b74 mv      a3, a1                 #; a1  = 0, (wrb) a3  <-- 0
+ 1362000     1359        M 0x80000b78 mv      a2, a0                 #; a0  = 0x800031dc, (wrb) a2  <-- 0x800031dc
+ 1363000     1360        M 0x80000b7c dmsrc   a2, a3                 #; a2  = 0x800031dc, a3  = 0
+ 1364000     1361        M 0x80000b80 mv      a0, t0                 #; t0  = 0x10000260, (wrb) a0  <-- 0x10000260
+ 1365000     1362        M 0x80000b84 dmdst   a0, a1                 #; a0  = 0x10000260, a1  = 0
+ 1366000     1363        M 0x80000b88 dmstr   a6, a5                 #; a6  = 8, a5  = 1
+ 1367000     1364        M 0x80000b8c dmrep   a7                     #; a7  = 8
+ 1368000     1365        M 0x80000b90 dmcpyi  a0, a4, 2              #; a4  = 1
+ 1369000     1366        M 0x80000b94 dmstati t0, 2                  #; 
+ 1371000     1368        M                                           #; (acc) a0  <-- 4
+ 1372000     1369        M                                           #; (acc) t0  <-- 1
+ 1373000     1370        M 0x80000b98 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b94
+ 1374000     1371        M 0x80000b94 dmstati t0, 2                  #; 
+ 1377000     1374        M                                           #; (acc) t0  <-- 1
+ 1378000     1375        M 0x80000b98 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b94
+ 1379000     1376        M 0x80000b94 dmstati t0, 2                  #; 
+ 1382000     1379        M                                           #; (acc) t0  <-- 1
+ 1383000     1380        M 0x80000b98 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b94
+ 1384000     1381        M 0x80000b94 dmstati t0, 2                  #; 
+ 1387000     1384        M                                           #; (acc) t0  <-- 1
+ 1388000     1385        M 0x80000b98 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b94
+ 1389000     1386        M 0x80000b94 dmstati t0, 2                  #; 
+ 1392000     1389        M                                           #; (acc) t0  <-- 1
+ 1393000     1390        M 0x80000b98 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b94
+ 1394000     1391        M 0x80000b94 dmstati t0, 2                  #; 
+ 1397000     1394        M                                           #; (acc) t0  <-- 1
+ 1398000     1395        M 0x80000b98 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b94
+ 1399000     1396        M 0x80000b94 dmstati t0, 2                  #; 
+ 1402000     1399        M                                           #; (acc) t0  <-- 1
+ 1403000     1400        M 0x80000b98 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b94
+ 1404000     1401        M 0x80000b94 dmstati t0, 2                  #; 
+ 1407000     1404        M                                           #; (acc) t0  <-- 0
+ 1408000     1405        M 0x80000b98 bnez    t0, pc - 4             #; t0  = 0, not taken
+ 1409000     1406        M 0x80000b9c ret                            #; ra  = 0x800008c8, goto 0x800008c8
+ 1410000     1407        M 0x800008c8 addi    a0, s2, 5              #; s2  = 0x800031d8, (wrb) a0  <-- 0x800031dd
+ 1411000     1408        M 0x800008cc addi    a1, s3, 616            #; s3  = 0x10000000, (wrb) a1  <-- 0x10000268
+ 1412000     1409        M 0x800008d0 li      a2, 1                  #; (wrb) a2  <-- 1
+ 1413000     1410        M 0x800008d4 li      a3, 8                  #; (wrb) a3  <-- 8
+ 1414000     1411        M 0x800008d8 li      a4, 1                  #; (wrb) a4  <-- 1
+ 1415000     1412        M 0x800008dc li      a5, 8                  #; (wrb) a5  <-- 8
+ 1424000     1421        M 0x800008e0 jal     pc + 0x278             #; (wrb) ra  <-- 0x800008e4, goto 0x80000b58
+ 1427000     1424        M 0x80000b58 mv      t0, a1                 #; a1  = 0x10000268, (wrb) t0  <-- 0x10000268
+ 1428000     1425        M 0x80000b5c csrr    a1, unknown_bc2        #; csr@bc2 = 0, (wrb) a1  <-- 0
+ 1430000     1427        M 0x80000b60 beqz    a2, pc + 52            #; a2  = 1, not taken
+ 1431000     1428        M 0x80000b64 mv      a7, a5                 #; a5  = 8, (wrb) a7  <-- 8
+ 1432000     1429        M 0x80000b68 mv      a5, a4                 #; a4  = 1, (wrb) a5  <-- 1
+ 1433000     1430        M 0x80000b6c mv      a6, a3                 #; a3  = 8, (wrb) a6  <-- 8
+ 1434000     1431        M 0x80000b70 mv      a4, a2                 #; a2  = 1, (wrb) a4  <-- 1
+ 1435000     1432        M 0x80000b74 mv      a3, a1                 #; a1  = 0, (wrb) a3  <-- 0
+ 1436000     1433        M 0x80000b78 mv      a2, a0                 #; a0  = 0x800031dd, (wrb) a2  <-- 0x800031dd
+ 1437000     1434        M 0x80000b7c dmsrc   a2, a3                 #; a2  = 0x800031dd, a3  = 0
+ 1438000     1435        M 0x80000b80 mv      a0, t0                 #; t0  = 0x10000268, (wrb) a0  <-- 0x10000268
+ 1439000     1436        M 0x80000b84 dmdst   a0, a1                 #; a0  = 0x10000268, a1  = 0
+ 1440000     1437        M 0x80000b88 dmstr   a6, a5                 #; a6  = 8, a5  = 1
+ 1441000     1438        M 0x80000b8c dmrep   a7                     #; a7  = 8
+ 1442000     1439        M 0x80000b90 dmcpyi  a0, a4, 2              #; a4  = 1
+ 1443000     1440        M 0x80000b94 dmstati t0, 2                  #; 
+ 1445000     1442        M                                           #; (acc) a0  <-- 5
+ 1446000     1443        M                                           #; (acc) t0  <-- 1
+ 1447000     1444        M 0x80000b98 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b94
+ 1448000     1445        M 0x80000b94 dmstati t0, 2                  #; 
+ 1451000     1448        M                                           #; (acc) t0  <-- 1
+ 1452000     1449        M 0x80000b98 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b94
+ 1453000     1450        M 0x80000b94 dmstati t0, 2                  #; 
+ 1456000     1453        M                                           #; (acc) t0  <-- 1
+ 1457000     1454        M 0x80000b98 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b94
+ 1458000     1455        M 0x80000b94 dmstati t0, 2                  #; 
+ 1461000     1458        M                                           #; (acc) t0  <-- 1
+ 1462000     1459        M 0x80000b98 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b94
+ 1463000     1460        M 0x80000b94 dmstati t0, 2                  #; 
+ 1466000     1463        M                                           #; (acc) t0  <-- 1
+ 1467000     1464        M 0x80000b98 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b94
+ 1468000     1465        M 0x80000b94 dmstati t0, 2                  #; 
+ 1471000     1468        M                                           #; (acc) t0  <-- 1
+ 1472000     1469        M 0x80000b98 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b94
+ 1473000     1470        M 0x80000b94 dmstati t0, 2                  #; 
+ 1476000     1473        M                                           #; (acc) t0  <-- 1
+ 1477000     1474        M 0x80000b98 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b94
+ 1478000     1475        M 0x80000b94 dmstati t0, 2                  #; 
+ 1481000     1478        M                                           #; (acc) t0  <-- 0
+ 1482000     1479        M 0x80000b98 bnez    t0, pc - 4             #; t0  = 0, not taken
+ 1483000     1480        M 0x80000b9c ret                            #; ra  = 0x800008e4, goto 0x800008e4
+ 1484000     1481        M 0x800008e4 addi    a0, s2, 6              #; s2  = 0x800031d8, (wrb) a0  <-- 0x800031de
+ 1485000     1482        M 0x800008e8 addi    a1, s3, 624            #; s3  = 0x10000000, (wrb) a1  <-- 0x10000270
+ 1486000     1483        M 0x800008ec li      a2, 1                  #; (wrb) a2  <-- 1
+ 1487000     1484        M 0x800008f0 li      a3, 8                  #; (wrb) a3  <-- 8
+ 1488000     1485        M 0x800008f4 li      a4, 1                  #; (wrb) a4  <-- 1
+ 1489000     1486        M 0x800008f8 li      a5, 8                  #; (wrb) a5  <-- 8
+ 1490000     1487        M 0x800008fc jal     pc + 0x25c             #; (wrb) ra  <-- 0x80000900, goto 0x80000b58
+ 1491000     1488        M 0x80000b58 mv      t0, a1                 #; a1  = 0x10000270, (wrb) t0  <-- 0x10000270
+ 1492000     1489        M 0x80000b5c csrr    a1, unknown_bc2        #; csr@bc2 = 0, (wrb) a1  <-- 0
+ 1493000     1490        M 0x80000b60 beqz    a2, pc + 52            #; a2  = 1, not taken
+ 1494000     1491        M 0x80000b64 mv      a7, a5                 #; a5  = 8, (wrb) a7  <-- 8
+ 1495000     1492        M 0x80000b68 mv      a5, a4                 #; a4  = 1, (wrb) a5  <-- 1
+ 1496000     1493        M 0x80000b6c mv      a6, a3                 #; a3  = 8, (wrb) a6  <-- 8
+ 1497000     1494        M 0x80000b70 mv      a4, a2                 #; a2  = 1, (wrb) a4  <-- 1
+ 1498000     1495        M 0x80000b74 mv      a3, a1                 #; a1  = 0, (wrb) a3  <-- 0
+ 1499000     1496        M 0x80000b78 mv      a2, a0                 #; a0  = 0x800031de, (wrb) a2  <-- 0x800031de
+ 1500000     1497        M 0x80000b7c dmsrc   a2, a3                 #; a2  = 0x800031de, a3  = 0
+ 1501000     1498        M 0x80000b80 mv      a0, t0                 #; t0  = 0x10000270, (wrb) a0  <-- 0x10000270
+ 1502000     1499        M 0x80000b84 dmdst   a0, a1                 #; a0  = 0x10000270, a1  = 0
+ 1503000     1500        M 0x80000b88 dmstr   a6, a5                 #; a6  = 8, a5  = 1
+ 1504000     1501        M 0x80000b8c dmrep   a7                     #; a7  = 8
+ 1505000     1502        M 0x80000b90 dmcpyi  a0, a4, 2              #; a4  = 1
+ 1506000     1503        M 0x80000b94 dmstati t0, 2                  #; 
+ 1508000     1505        M                                           #; (acc) a0  <-- 6
+ 1509000     1506        M                                           #; (acc) t0  <-- 1
+ 1510000     1507        M 0x80000b98 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b94
+ 1511000     1508        M 0x80000b94 dmstati t0, 2                  #; 
+ 1514000     1511        M                                           #; (acc) t0  <-- 1
+ 1515000     1512        M 0x80000b98 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b94
+ 1516000     1513        M 0x80000b94 dmstati t0, 2                  #; 
+ 1519000     1516        M                                           #; (acc) t0  <-- 1
+ 1520000     1517        M 0x80000b98 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b94
+ 1521000     1518        M 0x80000b94 dmstati t0, 2                  #; 
+ 1524000     1521        M                                           #; (acc) t0  <-- 1
+ 1525000     1522        M 0x80000b98 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b94
+ 1526000     1523        M 0x80000b94 dmstati t0, 2                  #; 
+ 1529000     1526        M                                           #; (acc) t0  <-- 1
+ 1530000     1527        M 0x80000b98 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b94
+ 1531000     1528        M 0x80000b94 dmstati t0, 2                  #; 
+ 1534000     1531        M                                           #; (acc) t0  <-- 1
+ 1535000     1532        M 0x80000b98 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b94
+ 1536000     1533        M 0x80000b94 dmstati t0, 2                  #; 
+ 1539000     1536        M                                           #; (acc) t0  <-- 1
+ 1540000     1537        M 0x80000b98 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b94
+ 1541000     1538        M 0x80000b94 dmstati t0, 2                  #; 
+ 1544000     1541        M                                           #; (acc) t0  <-- 0
+ 1545000     1542        M 0x80000b98 bnez    t0, pc - 4             #; t0  = 0, not taken
+ 1546000     1543        M 0x80000b9c ret                            #; ra  = 0x80000900, goto 0x80000900
+ 1560000     1557        M 0x80000900 addi    a0, s2, 7              #; s2  = 0x800031d8, (wrb) a0  <-- 0x800031df
+ 1561000     1558        M 0x80000904 addi    a1, s3, 632            #; s3  = 0x10000000, (wrb) a1  <-- 0x10000278
+ 1562000     1559        M 0x80000908 li      a2, 1                  #; (wrb) a2  <-- 1
+ 1563000     1560        M 0x8000090c li      a3, 8                  #; (wrb) a3  <-- 8
+ 1564000     1561        M 0x80000910 li      a4, 1                  #; (wrb) a4  <-- 1
+ 1565000     1562        M 0x80000914 li      a5, 8                  #; (wrb) a5  <-- 8
+ 1566000     1563        M 0x80000918 jal     pc + 0x240             #; (wrb) ra  <-- 0x8000091c, goto 0x80000b58
+ 1567000     1564        M 0x80000b58 mv      t0, a1                 #; a1  = 0x10000278, (wrb) t0  <-- 0x10000278
+ 1568000     1565        M 0x80000b5c csrr    a1, unknown_bc2        #; csr@bc2 = 0, (wrb) a1  <-- 0
+ 1569000     1566        M 0x80000b60 beqz    a2, pc + 52            #; a2  = 1, not taken
+ 1570000     1567        M 0x80000b64 mv      a7, a5                 #; a5  = 8, (wrb) a7  <-- 8
+ 1571000     1568        M 0x80000b68 mv      a5, a4                 #; a4  = 1, (wrb) a5  <-- 1
+ 1572000     1569        M 0x80000b6c mv      a6, a3                 #; a3  = 8, (wrb) a6  <-- 8
+ 1573000     1570        M 0x80000b70 mv      a4, a2                 #; a2  = 1, (wrb) a4  <-- 1
+ 1574000     1571        M 0x80000b74 mv      a3, a1                 #; a1  = 0, (wrb) a3  <-- 0
+ 1575000     1572        M 0x80000b78 mv      a2, a0                 #; a0  = 0x800031df, (wrb) a2  <-- 0x800031df
+ 1576000     1573        M 0x80000b7c dmsrc   a2, a3                 #; a2  = 0x800031df, a3  = 0
+ 1577000     1574        M 0x80000b80 mv      a0, t0                 #; t0  = 0x10000278, (wrb) a0  <-- 0x10000278
+ 1578000     1575        M 0x80000b84 dmdst   a0, a1                 #; a0  = 0x10000278, a1  = 0
+ 1579000     1576        M 0x80000b88 dmstr   a6, a5                 #; a6  = 8, a5  = 1
+ 1580000     1577        M 0x80000b8c dmrep   a7                     #; a7  = 8
+ 1581000     1578        M 0x80000b90 dmcpyi  a0, a4, 2              #; a4  = 1
+ 1582000     1579        M 0x80000b94 dmstati t0, 2                  #; 
+ 1584000     1581        M                                           #; (acc) a0  <-- 7
+ 1585000     1582        M                                           #; (acc) t0  <-- 1
+ 1586000     1583        M 0x80000b98 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b94
+ 1587000     1584        M 0x80000b94 dmstati t0, 2                  #; 
+ 1590000     1587        M                                           #; (acc) t0  <-- 1
+ 1591000     1588        M 0x80000b98 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b94
+ 1592000     1589        M 0x80000b94 dmstati t0, 2                  #; 
+ 1595000     1592        M                                           #; (acc) t0  <-- 1
+ 1596000     1593        M 0x80000b98 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b94
+ 1597000     1594        M 0x80000b94 dmstati t0, 2                  #; 
+ 1600000     1597        M                                           #; (acc) t0  <-- 1
+ 1601000     1598        M 0x80000b98 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b94
+ 1602000     1599        M 0x80000b94 dmstati t0, 2                  #; 
+ 1605000     1602        M                                           #; (acc) t0  <-- 1
+ 1606000     1603        M 0x80000b98 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b94
+ 1607000     1604        M 0x80000b94 dmstati t0, 2                  #; 
+ 1610000     1607        M                                           #; (acc) t0  <-- 1
+ 1611000     1608        M 0x80000b98 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b94
+ 1612000     1609        M 0x80000b94 dmstati t0, 2                  #; 
+ 1615000     1612        M                                           #; (acc) t0  <-- 1
+ 1616000     1613        M 0x80000b98 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b94
+ 1617000     1614        M 0x80000b94 dmstati t0, 2                  #; 
+ 1620000     1617        M                                           #; (acc) t0  <-- 0
+ 1621000     1618        M 0x80000b98 bnez    t0, pc - 4             #; t0  = 0, not taken
+ 1622000     1619        M 0x80000b9c ret                            #; ra  = 0x8000091c, goto 0x8000091c
+ 1623000     1620        M 0x8000091c addi    a1, s3, 512            #; s3  = 0x10000000, (wrb) a1  <-- 0x10000200
+ 1637000     1634        M 0x80000920 li      a2, 64                 #; (wrb) a2  <-- 64
+ 1638000     1635        M 0x80000924 mv      a0, s1                 #; s1  = 0x80003198, (wrb) a0  <-- 0x80003198
+ 1639000     1636        M 0x80000928 jal     pc + 0x1fc             #; (wrb) ra  <-- 0x8000092c, goto 0x80000b24
+ 1640000     1637        M 0x80000b24 mv      a5, a1                 #; a1  = 0x10000200, (wrb) a5  <-- 0x10000200
+ 1641000     1638        M 0x80000b28 csrr    a1, unknown_bc2        #; csr@bc2 = 0, (wrb) a1  <-- 0
+ 1642000     1639        M 0x80000b2c beqz    a2, pc + 32            #; a2  = 64, not taken
+ 1643000     1640        M 0x80000b30 mv      a4, a2                 #; a2  = 64, (wrb) a4  <-- 64
+ 1644000     1641        M 0x80000b34 mv      a3, a1                 #; a1  = 0, (wrb) a3  <-- 0
+ 1645000     1642        M 0x80000b38 mv      a2, a0                 #; a0  = 0x80003198, (wrb) a2  <-- 0x80003198
+ 1646000     1643        M 0x80000b3c dmsrc   a2, a3                 #; a2  = 0x80003198, a3  = 0
+ 1647000     1644        M 0x80000b40 mv      a0, a5                 #; a5  = 0x10000200, (wrb) a0  <-- 0x10000200
+ 1648000     1645        M 0x80000b44 dmdst   a0, a1                 #; a0  = 0x10000200, a1  = 0
+ 1649000     1646        M 0x80000b48 dmcpyi  a0, a4, 0              #; a4  = 64
+ 1650000     1647        M 0x80000b4c dmstati t0, 2                  #; 
+ 1652000     1649        M                                           #; (acc) a0  <-- 8
+ 1653000     1650        M                                           #; (acc) t0  <-- 1
+ 1654000     1651        M 0x80000b50 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b4c
+ 1655000     1652        M 0x80000b4c dmstati t0, 2                  #; 
+ 1658000     1655        M                                           #; (acc) t0  <-- 1
+ 1659000     1656        M 0x80000b50 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b4c
+ 1660000     1657        M 0x80000b4c dmstati t0, 2                  #; 
+ 1663000     1660        M                                           #; (acc) t0  <-- 1
+ 1664000     1661        M 0x80000b50 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b4c
+ 1665000     1662        M 0x80000b4c dmstati t0, 2                  #; 
+ 1668000     1665        M                                           #; (acc) t0  <-- 1
+ 1669000     1666        M 0x80000b50 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b4c
+ 1670000     1667        M 0x80000b4c dmstati t0, 2                  #; 
+ 1673000     1670        M                                           #; (acc) t0  <-- 1
+ 1674000     1671        M 0x80000b50 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b4c
+ 1675000     1672        M 0x80000b4c dmstati t0, 2                  #; 
+ 1678000     1675        M                                           #; (acc) t0  <-- 0
+ 1679000     1676        M 0x80000b50 bnez    t0, pc - 4             #; t0  = 0, not taken
+ 1680000     1677        M 0x80000b54 ret                            #; ra  = 0x8000092c, goto 0x8000092c
+ 1681000     1678        M 0x8000092c jal     pc + 0x1f0             #; (wrb) ra  <-- 0x80000930, goto 0x80000b1c
+ 1684000     1681        M 0x80000b1c csrs    unknown_7c2, zero      #; csr@7c2 = 0
+ 1686000     1683        M 0x80000b20 ret                            #; ra  = 0x80000930, goto 0x80000930
+ 1687000     1684        M 0x80000930 jal     pc + 0x1ec             #; (wrb) ra  <-- 0x80000934, goto 0x80000b1c
+ 1688000     1685        M 0x80000b1c csrs    unknown_7c2, zero      #; csr@7c2 = 0
+ 1860000     1857        M 0x80000b20 ret                            #; ra  = 0x80000934, goto 0x80000934
+ 1861000     1858        M 0x80000934 jal     pc + 0x1e8             #; (wrb) ra  <-- 0x80000938, goto 0x80000b1c
+ 1862000     1859        M 0x80000b1c csrs    unknown_7c2, zero      #; csr@7c2 = 0
+ 1865000     1862        M 0x80000b20 ret                            #; ra  = 0x80000938, goto 0x80000938
+ 1866000     1863        M 0x80000938 addi    s1, s3, 640            #; s3  = 0x10000000, (wrb) s1  <-- 0x10000280
+ 1867000     1864        M 0x8000093c lui     a1, 0x10000            #; (wrb) a1  <-- 0x10000000
+ 1880000     1877        M 0x80000940 li      a2, 256                #; (wrb) a2  <-- 256
+ 1881000     1878        M 0x80000944 mv      a0, s1                 #; s1  = 0x10000280, (wrb) a0  <-- 0x10000280
+ 1882000     1879        M 0x80000948 jal     pc + 0x1dc             #; (wrb) ra  <-- 0x8000094c, goto 0x80000b24
+ 1883000     1880        M 0x80000b24 mv      a5, a1                 #; a1  = 0x10000000, (wrb) a5  <-- 0x10000000
+ 1884000     1881        M 0x80000b28 csrr    a1, unknown_bc2        #; csr@bc2 = 0, (wrb) a1  <-- 0
+ 1885000     1882        M 0x80000b2c beqz    a2, pc + 32            #; a2  = 256, not taken
+ 1886000     1883        M 0x80000b30 mv      a4, a2                 #; a2  = 256, (wrb) a4  <-- 256
+ 1887000     1884        M 0x80000b34 mv      a3, a1                 #; a1  = 0, (wrb) a3  <-- 0
+ 1888000     1885        M 0x80000b38 mv      a2, a0                 #; a0  = 0x10000280, (wrb) a2  <-- 0x10000280
+ 1889000     1886        M 0x80000b3c dmsrc   a2, a3                 #; a2  = 0x10000280, a3  = 0
+ 1890000     1887        M 0x80000b40 mv      a0, a5                 #; a5  = 0x10000000, (wrb) a0  <-- 0x10000000
+ 1891000     1888        M 0x80000b44 dmdst   a0, a1                 #; a0  = 0x10000000, a1  = 0
+ 1892000     1889        M 0x80000b48 dmcpyi  a0, a4, 0              #; a4  = 256
+ 1893000     1890        M 0x80000b4c dmstati t0, 2                  #; 
+ 1895000     1892        M                                           #; (acc) a0  <-- 9
+ 1896000     1893        M                                           #; (acc) t0  <-- 1
+ 1897000     1894        M 0x80000b50 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b4c
+ 1898000     1895        M 0x80000b4c dmstati t0, 2                  #; 
+ 1901000     1898        M                                           #; (acc) t0  <-- 1
+ 1902000     1899        M 0x80000b50 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b4c
+ 1903000     1900        M 0x80000b4c dmstati t0, 2                  #; 
+ 1906000     1903        M                                           #; (acc) t0  <-- 1
+ 1907000     1904        M 0x80000b50 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b4c
+ 1908000     1905        M 0x80000b4c dmstati t0, 2                  #; 
+ 1911000     1908        M                                           #; (acc) t0  <-- 1
+ 1912000     1909        M 0x80000b50 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b4c
+ 1913000     1910        M 0x80000b4c dmstati t0, 2                  #; 
+ 1916000     1913        M                                           #; (acc) t0  <-- 0
+ 1917000     1914        M 0x80000b50 bnez    t0, pc - 4             #; t0  = 0, not taken
+ 1918000     1915        M 0x80000b54 ret                            #; ra  = 0x8000094c, goto 0x8000094c
+ 1919000     1916        M 0x8000094c jal     pc + 0x1d0             #; (wrb) ra  <-- 0x80000950, goto 0x80000b1c
+ 1920000     1917        M 0x80000b1c csrs    unknown_7c2, zero      #; csr@7c2 = 0
+ 1922000     1919        M 0x80000b20 ret                            #; ra  = 0x80000950, goto 0x80000950
+ 1923000     1920        M 0x80000950 jal     pc + 0x1cc             #; (wrb) ra  <-- 0x80000954, goto 0x80000b1c
+ 1924000     1921        M 0x80000b1c csrs    unknown_7c2, zero      #; csr@7c2 = 0
+ 1926000     1923        M 0x80000b20 ret                            #; ra  = 0x80000954, goto 0x80000954
+ 1927000     1924        M 0x80000954 jal     pc + 0x1c8             #; (wrb) ra  <-- 0x80000958, goto 0x80000b1c
+ 1928000     1925        M 0x80000b1c csrs    unknown_7c2, zero      #; csr@7c2 = 0
+ 2103000     2100        M 0x80000b20 ret                            #; ra  = 0x80000958, goto 0x80000958
+ 2104000     2101        M 0x80000958 jal     pc + 0x1c4             #; (wrb) ra  <-- 0x8000095c, goto 0x80000b1c
+ 2105000     2102        M 0x80000b1c csrs    unknown_7c2, zero      #; csr@7c2 = 0
+ 2108000     2105        M 0x80000b20 ret                            #; ra  = 0x8000095c, goto 0x8000095c
+ 2109000     2106        M 0x8000095c addi    a1, s3, 256            #; s3  = 0x10000000, (wrb) a1  <-- 0x10000100
+ 2123000     2120        M 0x80000960 li      a2, 256                #; (wrb) a2  <-- 256
+ 2124000     2121        M 0x80000964 mv      a0, s1                 #; s1  = 0x10000280, (wrb) a0  <-- 0x10000280
+ 2125000     2122        M 0x80000968 jal     pc + 0x1bc             #; (wrb) ra  <-- 0x8000096c, goto 0x80000b24
+ 2126000     2123        M 0x80000b24 mv      a5, a1                 #; a1  = 0x10000100, (wrb) a5  <-- 0x10000100
+ 2127000     2124        M 0x80000b28 csrr    a1, unknown_bc2        #; csr@bc2 = 0, (wrb) a1  <-- 0
+ 2128000     2125        M 0x80000b2c beqz    a2, pc + 32            #; a2  = 256, not taken
+ 2129000     2126        M 0x80000b30 mv      a4, a2                 #; a2  = 256, (wrb) a4  <-- 256
+ 2130000     2127        M 0x80000b34 mv      a3, a1                 #; a1  = 0, (wrb) a3  <-- 0
+ 2131000     2128        M 0x80000b38 mv      a2, a0                 #; a0  = 0x10000280, (wrb) a2  <-- 0x10000280
+ 2132000     2129        M 0x80000b3c dmsrc   a2, a3                 #; a2  = 0x10000280, a3  = 0
+ 2133000     2130        M 0x80000b40 mv      a0, a5                 #; a5  = 0x10000100, (wrb) a0  <-- 0x10000100
+ 2134000     2131        M 0x80000b44 dmdst   a0, a1                 #; a0  = 0x10000100, a1  = 0
+ 2135000     2132        M 0x80000b48 dmcpyi  a0, a4, 0              #; a4  = 256
+ 2136000     2133        M 0x80000b4c dmstati t0, 2                  #; 
+ 2138000     2135        M                                           #; (acc) a0  <-- 10
+ 2139000     2136        M                                           #; (acc) t0  <-- 1
+ 2140000     2137        M 0x80000b50 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b4c
+ 2141000     2138        M 0x80000b4c dmstati t0, 2                  #; 
+ 2144000     2141        M                                           #; (acc) t0  <-- 1
+ 2145000     2142        M 0x80000b50 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b4c
+ 2146000     2143        M 0x80000b4c dmstati t0, 2                  #; 
+ 2149000     2146        M                                           #; (acc) t0  <-- 1
+ 2150000     2147        M 0x80000b50 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b4c
+ 2151000     2148        M 0x80000b4c dmstati t0, 2                  #; 
+ 2154000     2151        M                                           #; (acc) t0  <-- 1
+ 2155000     2152        M 0x80000b50 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b4c
+ 2156000     2153        M 0x80000b4c dmstati t0, 2                  #; 
+ 2159000     2156        M                                           #; (acc) t0  <-- 0
+ 2160000     2157        M 0x80000b50 bnez    t0, pc - 4             #; t0  = 0, not taken
+ 2161000     2158        M 0x80000b54 ret                            #; ra  = 0x8000096c, goto 0x8000096c
+ 2162000     2159        M 0x8000096c jal     pc + 0x1b0             #; (wrb) ra  <-- 0x80000970, goto 0x80000b1c
+ 2163000     2160        M 0x80000b1c csrs    unknown_7c2, zero      #; csr@7c2 = 0
+ 2165000     2162        M 0x80000b20 ret                            #; ra  = 0x80000970, goto 0x80000970
+ 2166000     2163        M 0x80000970 jal     pc + 0x1ac             #; (wrb) ra  <-- 0x80000974, goto 0x80000b1c
+ 2167000     2164        M 0x80000b1c csrs    unknown_7c2, zero      #; csr@7c2 = 0
+ 2169000     2166        M 0x80000b20 ret                            #; ra  = 0x80000974, goto 0x80000974
+ 2170000     2167        M 0x80000974 jal     pc + 0x1a8             #; (wrb) ra  <-- 0x80000978, goto 0x80000b1c
+ 2171000     2168        M 0x80000b1c csrs    unknown_7c2, zero      #; csr@7c2 = 0
+ 2360000     2357        M 0x80000b20 ret                            #; ra  = 0x80000978, goto 0x80000978
+ 2361000     2358        M 0x80000978 jal     pc + 0x1a4             #; (wrb) ra  <-- 0x8000097c, goto 0x80000b1c
+ 2362000     2359        M 0x80000b1c csrs    unknown_7c2, zero      #; csr@7c2 = 0
+ 2365000     2362        M 0x80000b20 ret                            #; ra  = 0x8000097c, goto 0x8000097c
+ 2366000     2363        M 0x8000097c li      a2, 256                #; (wrb) a2  <-- 256
+ 2380000     2377        M 0x80000980 mv      a0, s1                 #; s1  = 0x10000280, (wrb) a0  <-- 0x10000280
+ 2381000     2378        M 0x80000984 mv      a1, s0                 #; s0  = 0x80003218, (wrb) a1  <-- 0x80003218
+ 2382000     2379        M 0x80000988 jal     pc + 0x19c             #; (wrb) ra  <-- 0x8000098c, goto 0x80000b24
+ 2383000     2380        M 0x80000b24 mv      a5, a1                 #; a1  = 0x80003218, (wrb) a5  <-- 0x80003218
+ 2384000     2381        M 0x80000b28 csrr    a1, unknown_bc2        #; csr@bc2 = 0, (wrb) a1  <-- 0
+ 2385000     2382        M 0x80000b2c beqz    a2, pc + 32            #; a2  = 256, not taken
+ 2386000     2383        M 0x80000b30 mv      a4, a2                 #; a2  = 256, (wrb) a4  <-- 256
+ 2387000     2384        M 0x80000b34 mv      a3, a1                 #; a1  = 0, (wrb) a3  <-- 0
+ 2388000     2385        M 0x80000b38 mv      a2, a0                 #; a0  = 0x10000280, (wrb) a2  <-- 0x10000280
+ 2389000     2386        M 0x80000b3c dmsrc   a2, a3                 #; a2  = 0x10000280, a3  = 0
+ 2390000     2387        M 0x80000b40 mv      a0, a5                 #; a5  = 0x80003218, (wrb) a0  <-- 0x80003218
+ 2391000     2388        M 0x80000b44 dmdst   a0, a1                 #; a0  = 0x80003218, a1  = 0
+ 2392000     2389        M 0x80000b48 dmcpyi  a0, a4, 0              #; a4  = 256
+ 2393000     2390        M 0x80000b4c dmstati t0, 2                  #; 
+ 2395000     2392        M                                           #; (acc) a0  <-- 11
+ 2396000     2393        M                                           #; (acc) t0  <-- 1
+ 2397000     2394        M 0x80000b50 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b4c
+ 2398000     2395        M 0x80000b4c dmstati t0, 2                  #; 
+ 2401000     2398        M                                           #; (acc) t0  <-- 1
+ 2402000     2399        M 0x80000b50 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b4c
+ 2403000     2400        M 0x80000b4c dmstati t0, 2                  #; 
+ 2406000     2403        M                                           #; (acc) t0  <-- 1
+ 2407000     2404        M 0x80000b50 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b4c
+ 2408000     2405        M 0x80000b4c dmstati t0, 2                  #; 
+ 2411000     2408        M                                           #; (acc) t0  <-- 1
+ 2412000     2409        M 0x80000b50 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b4c
+ 2413000     2410        M 0x80000b4c dmstati t0, 2                  #; 
+ 2416000     2413        M                                           #; (acc) t0  <-- 1
+ 2417000     2414        M 0x80000b50 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b4c
+ 2418000     2415        M 0x80000b4c dmstati t0, 2                  #; 
+ 2421000     2418        M                                           #; (acc) t0  <-- 1
+ 2422000     2419        M 0x80000b50 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b4c
+ 2423000     2420        M 0x80000b4c dmstati t0, 2                  #; 
+ 2426000     2423        M                                           #; (acc) t0  <-- 1
+ 2427000     2424        M 0x80000b50 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b4c
+ 2428000     2425        M 0x80000b4c dmstati t0, 2                  #; 
+ 2431000     2428        M                                           #; (acc) t0  <-- 1
+ 2432000     2429        M 0x80000b50 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b4c
+ 2433000     2430        M 0x80000b4c dmstati t0, 2                  #; 
+ 2436000     2433        M                                           #; (acc) t0  <-- 1
+ 2437000     2434        M 0x80000b50 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b4c
+ 2438000     2435        M 0x80000b4c dmstati t0, 2                  #; 
+ 2441000     2438        M                                           #; (acc) t0  <-- 1
+ 2442000     2439        M 0x80000b50 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b4c
+ 2443000     2440        M 0x80000b4c dmstati t0, 2                  #; 
+ 2446000     2443        M                                           #; (acc) t0  <-- 1
+ 2447000     2444        M 0x80000b50 bnez    t0, pc - 4             #; t0  = 1, taken, goto 0x80000b4c
+ 2448000     2445        M 0x80000b4c dmstati t0, 2                  #; 
+ 2451000     2448        M                                           #; (acc) t0  <-- 0
+ 2452000     2449        M 0x80000b50 bnez    t0, pc - 4             #; t0  = 0, not taken
+ 2453000     2450        M 0x80000b54 ret                            #; ra  = 0x8000098c, goto 0x8000098c
+ 2454000     2451        M 0x8000098c jal     pc + 0x190             #; (wrb) ra  <-- 0x80000990, goto 0x80000b1c
+ 2455000     2452        M 0x80000b1c csrs    unknown_7c2, zero      #; csr@7c2 = 0
+ 2457000     2454        M 0x80000b20 ret                            #; ra  = 0x80000990, goto 0x80000990
+ 2458000     2455        M 0x80000990 jal     pc + 0x18c             #; (wrb) ra  <-- 0x80000994, goto 0x80000b1c
+ 2459000     2456        M 0x80000b1c csrs    unknown_7c2, zero      #; csr@7c2 = 0
+ 2461000     2458        M 0x80000b20 ret                            #; ra  = 0x80000994, goto 0x80000994
+ 2462000     2459        M 0x80000994 lw      ra, 28(sp)             #; sp  = 0x1001fa98, ra  <~~ Word[0x1001fab4]
+ 2465000     2462        M                                           #; (lsu) ra  <-- 0x8000023c
+ 2466000     2463        M 0x80000998 lw      s0, 24(sp)             #; sp  = 0x1001fa98, s0  <~~ Word[0x1001fab0]
+ 2469000     2466        M                                           #; (lsu) s0  <-- 0x80003198
+ 2470000     2467        M 0x8000099c lw      s1, 20(sp)             #; sp  = 0x1001fa98, s1  <~~ Word[0x1001faac]
+ 2473000     2470        M                                           #; (lsu) s1  <-- 0x80003218
+ 2476000     2473        M 0x800009a0 lw      s2, 16(sp)             #; sp  = 0x1001fa98, s2  <~~ Word[0x1001faa8]
+ 2479000     2476        M                                           #; (lsu) s2  <-- 0x800031d8
+ 2480000     2477        M 0x800009a4 lw      s3, 12(sp)             #; sp  = 0x1001fa98, s3  <~~ Word[0x1001faa4]
+ 2481000     2478        M 0x800009a8 addi    sp, sp, 32             #; sp  = 0x1001fa98, (wrb) sp  <-- 0x1001fab8
+ 2482000     2479        M 0x800009ac j       pc + 0x170             #; goto 0x80000b1c
+ 2483000     2480        M 0x80000b1c csrs    unknown_7c2, zero      #; csr@7c2 = 0, (lsu) s3  <-- 8
+ 2485000     2482        M 0x80000b20 ret                            #; ra  = 0x8000023c, goto 0x8000023c
+ 2488000     2485        M 0x8000023c lw      ra, 76(sp)             #; sp  = 0x1001fab8, ra  <~~ Word[0x1001fb04]
+ 2491000     2488        M                                           #; (lsu) ra  <-- 0x80000358
+ 2502000     2499        M 0x80000240 lw      s0, 72(sp)             #; sp  = 0x1001fab8, s0  <~~ Word[0x1001fb00]
+ 2505000     2502        M                                           #; (lsu) s0  <-- 0x80003218
+ 2506000     2503        M 0x80000244 lw      s1, 68(sp)             #; sp  = 0x1001fab8, s1  <~~ Word[0x1001fafc]
+ 2509000     2506        M                                           #; (lsu) s1  <-- 0x80003218
+ 2510000     2507        M 0x80000248 lw      s2, 64(sp)             #; sp  = 0x1001fab8, s2  <~~ Word[0x1001faf8]
+ 2511000     2508        M 0x8000024c addi    sp, sp, 80             #; sp  = 0x1001fab8, (wrb) sp  <-- 0x1001fb08
+ 2512000     2509        M 0x80000250 ret                            #; ra  = 0x80000358, goto 0x80000358
+ 2513000     2510        M                                           #; (lsu) s2  <-- 0
+ 2515000     2512        M 0x80000358 lw      ra, 76(sp)             #; sp  = 0x1001fb08, ra  <~~ Word[0x1001fb54]
+ 2518000     2515        M                                           #; (lsu) ra  <-- 0x80000c44
+ 2519000     2516        M 0x8000035c lw      s0, 72(sp)             #; sp  = 0x1001fb08, s0  <~~ Word[0x1001fb50]
+ 2522000     2519        M                                           #; (lsu) s0  <-- 1
+ 2523000     2520        M 0x80000360 lw      s1, 68(sp)             #; sp  = 0x1001fb08, s1  <~~ Word[0x1001fb4c]
+ 2526000     2523        M                                           #; (lsu) s1  <-- 1
+ 2527000     2524        M 0x80000364 lw      s2, 64(sp)             #; sp  = 0x1001fb08, s2  <~~ Word[0x1001fb48]
+ 2530000     2527        M                                           #; (lsu) s2  <-- 0x80003864
+ 2531000     2528        M 0x80000368 lw      s3, 60(sp)             #; sp  = 0x1001fb08, s3  <~~ Word[0x1001fb44]
+ 2534000     2531        M                                           #; (lsu) s3  <-- 0
+ 2535000     2532        M 0x8000036c lw      s4, 56(sp)             #; sp  = 0x1001fb08, s4  <~~ Word[0x1001fb40]
+ 2538000     2535        M                                           #; (lsu) s4  <-- 0
+ 2539000     2536        M 0x80000370 lw      s5, 52(sp)             #; sp  = 0x1001fb08, s5  <~~ Word[0x1001fb3c]
+ 2540000     2537        M 0x80000374 addi    sp, sp, 80             #; sp  = 0x1001fb08, (wrb) sp  <-- 0x1001fb58
+ 2541000     2538        M 0x80000378 ret                            #; ra  = 0x80000c44, goto 0x80000c44
+ 2542000     2539        M                                           #; (lsu) s5  <-- 0
+ 2544000     2541        M 0x80000c44 csrs    unknown_7c2, zero      #; csr@7c2 = 0
+ 2546000     2543        M 0x80000c48 csrr    a0, unknown_bc3        #; csr@bc3 = 0x00020001, (wrb) a0  <-- 0x00020001
+ 2547000     2544        M 0x80000c4c slli    a1, a0, 16             #; a0  = 0x00020001, (wrb) a1  <-- 0x00010000
+ 2548000     2545        M 0x80000c50 li      a0, 0                  #; (wrb) a0  <-- 0
+ 2549000     2546        M 0x80000c54 beqz    a1, pc + 24            #; a1  = 0x00010000, not taken
+ 2550000     2547        M 0x80000c58 lw      ra, 92(sp)             #; sp  = 0x1001fb58, ra  <~~ Word[0x1001fbb4]
+ 2553000     2550        M                                           #; (lsu) ra  <-- 0x800030fc
+ 2554000     2551        M 0x80000c5c lw      s0, 88(sp)             #; sp  = 0x1001fb58, s0  <~~ Word[0x1001fbb0]
+ 2557000     2554        M                                           #; (lsu) s0  <-- 1
+ 2558000     2555        M 0x80000c60 lw      s1, 84(sp)             #; sp  = 0x1001fb58, s1  <~~ Word[0x1001fbac]
+ 2559000     2556        M 0x80000c64 addi    sp, sp, 96             #; sp  = 0x1001fb58, (wrb) sp  <-- 0x1001fbb8
+ 2560000     2557        M 0x80000c68 ret                            #; ra  = 0x800030fc, goto 0x800030fc
+ 2561000     2558        M                                           #; (lsu) s1  <-- 1
+ 2566000     2563        M 0x800030fc csrs    unknown_7c2, zero      #; csr@7c2 = 0
+10179000    10176        M 0x80003100 amoadd.w zero, a0, (s2)        #; s2  = 0x80003864, a0  = 0, zero <~~ Word[0x80003864]
+10180000    10177        M 0x80003104 csrs    unknown_7c2, zero      #; csr@7c2 = 0
+10182000    10179        M 0x80003108 bltu    s0, s1, pc + 32        #; s0  = 1, s1  = 1, not taken
+10220000    10217        M 0x8000310c lw      a0, 8(s2)              #; s2  = 0x80003864, a0  <~~ Word[0x8000386c]
+10221000    10218        M 0x80003110 addi    a2, s2, 4              #; s2  = 0x80003864, (wrb) a2  <-- 0x80003868
+10222000    10219        M 0x80003114 li      a1, 1                  #; (wrb) a1  <-- 1
+10233000    10230        M                                           #; (lsu) a0  <-- 0
+10234000    10231        M 0x80003118 amoadd.w a2, a1, (a2)          #; a2  = 0x80003868, a1  = 1, a2  <~~ Word[0x80003868]
+10254000    10251        M                                           #; (lsu) a2  <-- 0
+10255000    10252        M 0x8000311c beqz    a2, pc + 52            #; a2  = 0, taken, goto 0x80003150
+10258000    10255        M 0x80003150 sw      zero, 4(s2)            #; s2  = 0x80003864, 0 ~~> Word[0x80003868]
+10259000    10256        M 0x80003154 addi    a0, s2, 8              #; s2  = 0x80003864, (wrb) a0  <-- 0x8000386c
+10260000    10257        M 0x80003158 amoadd.w zero, a1, (a0)        #; a0  = 0x8000386c, a1  = 1, zero <~~ Word[0x8000386c]
+10261000    10258        M 0x8000315c csrs    unknown_7c2, zero      #; csr@7c2 = 0
+10291000    10288        M 0x80003160 lw      a0, 0(s2)              #; s2  = 0x80003864, a0  <~~ Word[0x80003864]
+10292000    10289        M 0x80003164 csrr    a1, mhartid            #; mhartid = 1, (wrb) a1  <-- 1
+10293000    10290        M 0x80003168 bnez    a1, pc - 48            #; a1  = 1, taken, goto 0x80003138
+10304000    10301        M                                           #; (lsu) a0  <-- 0
+10305000    10302        M 0x80003138 lw      ra, 28(sp)             #; sp  = 0x1001fbb8, ra  <~~ Word[0x1001fbd4]
+10308000    10305        M                                           #; (lsu) ra  <-- 0x800001d8
+10309000    10306        M 0x8000313c lw      s0, 24(sp)             #; sp  = 0x1001fbb8, s0  <~~ Word[0x1001fbd0]
+10312000    10309        M                                           #; (lsu) s0  <-- 0
+10313000    10310        M 0x80003140 lw      s1, 20(sp)             #; sp  = 0x1001fbb8, s1  <~~ Word[0x1001fbcc]
+10316000    10313        M                                           #; (lsu) s1  <-- 0
+10317000    10314        M 0x80003144 lw      s2, 16(sp)             #; sp  = 0x1001fbb8, s2  <~~ Word[0x1001fbc8]
+10318000    10315        M 0x80003148 addi    sp, sp, 32             #; sp  = 0x1001fbb8, (wrb) sp  <-- 0x1001fbd8
+10319000    10316        M 0x8000314c ret                            #; ra  = 0x800001d8, goto 0x800001d8
+10320000    10317        M                                           #; (lsu) s2  <-- 0
+10322000    10319        M 0x800001d8 wfi                            #; 
+
+## Performance metrics
+
+Performance metrics for section 0 @ (15, 10319):
+tstart                                        18.0
+snitch_loads                                    57
+snitch_stores                                  107
+tend                                    10322.0000
+fpss_loads                                       0
+snitch_avg_load_latency                     3.7018
+snitch_occupancy                            0.0945
+snitch_fseq_rel_offloads                       0.0
+fseq_yield                                       0
+fseq_fpu_yield                                   0
+fpss_section_latency                             0
+fpss_avg_fpu_latency                             0
+fpss_avg_load_latency                            0
+fpss_occupancy                                 0.0
+fpss_fpu_occupancy                             0.0
+fpss_fpu_rel_occupancy                           0
+cycles                                       10305
+total_ipc                                   0.0945

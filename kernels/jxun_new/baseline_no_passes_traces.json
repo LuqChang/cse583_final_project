@@ -1,0 +1,68 @@
+[
+    [
+        [
+            {
+                "start": 14,
+                "snitch_issues": 3092,
+                "tstart": 17.0,
+                "snitch_loads": 400,
+                "snitch_load_latency": 4681,
+                "snitch_stores": 279,
+                "tend": 11723.0,
+                "end": 11720,
+                "end_fpss": 0,
+                "fpss_fpu_issues": 0,
+                "fpss_issues": 0,
+                "snitch_fseq_offloads": 0,
+                "fpss_fpu_latency": 0,
+                "fpss_load_latency": 0,
+                "fpss_loads": 0,
+                "snitch_avg_load_latency": 11.7025,
+                "snitch_occupancy": 0.2641154864610917,
+                "snitch_fseq_rel_offloads": 0.0,
+                "fseq_yield": 0,
+                "fseq_fpu_yield": 0,
+                "fpss_section_latency": 0,
+                "fpss_avg_fpu_latency": 0,
+                "fpss_avg_load_latency": 0,
+                "fpss_occupancy": 0.0,
+                "fpss_fpu_occupancy": 0.0,
+                "fpss_fpu_rel_occupancy": 0,
+                "cycles": 11707,
+                "total_ipc": 0.2641154864610917
+            }
+        ],
+        [
+            {
+                "start": 15,
+                "snitch_issues": 1695,
+                "tstart": 18.0,
+                "snitch_loads": 82,
+                "snitch_load_latency": 286,
+                "snitch_stores": 125,
+                "tend": 11720.0,
+                "end": 11717,
+                "end_fpss": 0,
+                "fpss_fpu_issues": 0,
+                "fpss_issues": 0,
+                "snitch_fseq_offloads": 0,
+                "fpss_fpu_latency": 0,
+                "fpss_load_latency": 0,
+                "fpss_loads": 0,
+                "snitch_avg_load_latency": 3.4878048780487805,
+                "snitch_occupancy": 0.1448346577800564,
+                "snitch_fseq_rel_offloads": 0.0,
+                "fseq_yield": 0,
+                "fseq_fpu_yield": 0,
+                "fpss_section_latency": 0,
+                "fpss_avg_fpu_latency": 0,
+                "fpss_avg_load_latency": 0,
+                "fpss_occupancy": 0.0,
+                "fpss_fpu_occupancy": 0.0,
+                "fpss_fpu_rel_occupancy": 0,
+                "cycles": 11703,
+                "total_ipc": 0.1448346577800564
+            }
+        ]
+    ]
+]
