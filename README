@@ -15,3 +15,17 @@ TODO:
 Current Benchmark:
 	mao7_new: three adds (vectors of size 16)
 	mao7_new_large: three adds (vector of size 128)
+
+Guantao updates:
+1. kernels/mao7_new_large_snax_mac/Snakefile: 
+config = get_snax_alu_config() -> config = get_snax_mac_config()
+configuration layer is not complete（do not have yaml）
+
+ 2.kernels/mao7_new_large_snax_xdma/Snakefile: 
+config = get_snax_alu_config() -> config = get_snax_xdma_config()
+targets not suitable for this benchmarks
+
+3.snax_gemmx： the same as xdma
+
+4.try streamer_phs_alu
+

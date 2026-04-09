@@ -67,7 +67,7 @@ def get_snax_alu_config(snax_mlir_path: str | None = None) -> dict[str, Any]:
     config.update(get_default_flags(snitch_sw_path, snax_mlir_path=snax_mlir_path))
     config["num_chips"] = 1
     config["num_harts"] = 2
-    config["vltsim"] = snax_utils_path + "/snax-alu-rtl/bin/snitch_cluster.vlt"
+    config["vltsim"] = "/tmp/guantao/snax_cluster/target/snitch_cluster/bin/snitch_cluster.vlt"
     config["snaxc-config"] = utils_dir / "ssot" / "snax_alu.yaml"
     return config
 

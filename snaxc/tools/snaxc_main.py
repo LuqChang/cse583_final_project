@@ -61,9 +61,8 @@ from snaxc.transforms.snax_to_func import SNAXToFunc
 from snaxc.transforms.test.debug_to_func import DebugToFuncPass
 from snaxc.transforms.test.insert_debugs import InsertDebugPass
 
-ENABLE_L3_TO_L1_TO_L1_REUSE = True
-ENABLE_L1_TO_L1_DMA_ELIMINATION = True
-
+ENABLE_L3_TO_L1_TO_L1_REUSE = False
+ENABLE_L1_TO_L1_DMA_ELIMINATION = False
 
 class SNAXCMain(CommandLineTool):
     def __init__(

@@ -1,0 +1,32 @@
+[
+    {
+        "start": 15,
+        "snitch_issues": 4999,
+        "tstart": 18.0,
+        "snitch_loads": 44,
+        "snitch_load_latency": 193,
+        "snitch_stores": 86,
+        "tend": 26214.0,
+        "end": 26211,
+        "end_fpss": 0,
+        "fpss_fpu_issues": 0,
+        "fpss_issues": 0,
+        "snitch_fseq_offloads": 0,
+        "fpss_fpu_latency": 0,
+        "fpss_load_latency": 0,
+        "fpss_loads": 0,
+        "snitch_avg_load_latency": 4.386363636363637,
+        "snitch_occupancy": 0.19082337672252547,
+        "snitch_fseq_rel_offloads": 0.0,
+        "fseq_yield": 0,
+        "fseq_fpu_yield": 0,
+        "fpss_section_latency": 0,
+        "fpss_avg_fpu_latency": 0,
+        "fpss_avg_load_latency": 0,
+        "fpss_occupancy": 0.0,
+        "fpss_fpu_occupancy": 0.0,
+        "fpss_fpu_rel_occupancy": 0,
+        "cycles": 26197,
+        "total_ipc": 0.19082337672252547
+    }
+]
