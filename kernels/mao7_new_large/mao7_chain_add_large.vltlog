@@ -1,5 +1,6 @@
+Warning: Failed to write binary name to logs/.rtlbinary
 Accelerator Done!
-Accelerator Cycles: 37
+Accelerator Cycles: 0
 err 0
 [fesvr] Wrote 36 bytes of bootrom to 0x1000
 [fesvr] Wrote entry point 0x80000000 to bootloader slot 0x1020
