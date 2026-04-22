@@ -1,0 +1,35 @@
+from util.snake.configs import get_snax_gemmx_config
+
+config = get_snax_gemmx_config()
+
+module snax_rules:
+    snakefile:
+        "../../util/snake/snax.smk"
+    config:
+        config
+
+use rule * from snax_rules exclude snax_opt_mlir as snax_*
+
+
+rule compile_snax:
+    input:
+        "gemm_16x32_32x16_decomposed.mlir",
+    output:
+        temp("gemm_16x32_32x16_decomposed.ll.mlir"),
+    shell:
+        "{config[snaxc]} -c {config[snaxc-config]} -o {output} {input}"
+
+
+rule all:
+    input:
+        "gemm_16x32_32x16_decomposed_traces.json",
+
+
+rule link_snax_binary:
+    input:
+        "gemm_16x32_32x16_decomposed.o",
+        "main.o",
+    output:
+        "gemm_16x32_32x16_decomposed.x",
+    shell:
+        "{config[ld]} {config[ldflags]} {input} -o {output}"

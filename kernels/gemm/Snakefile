@@ -69,21 +69,44 @@ rule compile_snax:
 
 
 # Rules
-rule all:
-    input:
-        "gemm_traces.json",
-        "gemm_broadcast_traces.json",
-        "gemm_init_traces.json",
-        "gemm_init_broadcast_traces.json",
-        "gemm_rescale_traces.json",
-        "gemm_rescale_channels_traces.json",
+# rule all:
+#     input:
+#         "gemm_traces.json",
+#         "gemm_broadcast_traces.json",
+#         "gemm_init_traces.json",
+#         "gemm_init_broadcast_traces.json",
+#         "gemm_rescale_traces.json",
+#         "gemm_rescale_channels_traces.json",
+#         "gemm_mao7_traces.json",
+#         "gemm_mao7_ptr_traces.json",
+#         "gemm_mao7_ptr_32_traces.json",
+#         "gemm_mao7_ptr_64_traces.json",
+#         "gemm_mao7_ptr_large_traces.json",
+
+rule gemm_mao7:
+    input: 
+        "gemm_mao7_ptr_traces.json",
+        "gemm_mao7_ptr_32_traces.json",
+
+def get_main_obj(wildcards):
+    if wildcards.file == "gemm_mao7":
+        return "main_i32_mao7.o"
+    if wildcards.file == "gemm_mao7_ptr":
+        return "main_i32_mao7_ptr.o"
+    if wildcards.file == "gemm_mao7_ptr_32":
+        return "main_i32_mao7_ptr_32.o"
+    if wildcards.file == "gemm_mao7_ptr_64":
+        return "main_i32_mao7_ptr_64.o"
+    if wildcards.file == "gemm_mao7_ptr_large":
+        return "main_i32_mao7_ptr_large.o"
+    return "main_i8.o" if "rescale" in wildcards.file else "main_i32.o"
 
 
 rule link_snax_binary:
     input:
         lambda wildcards: [
             f"{wildcards.file}.o",
-            "main_i8.o" if "rescale" in wildcards.file else "main_i32.o",
+            get_main_obj(wildcards),
         ],
     output:
         "{file}.x",
